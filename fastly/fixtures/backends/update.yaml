@@ -2,7 +2,7 @@
 version: 1
 interactions:
 - request:
-    body: '{"iam_external_id":"aws-external-id","iam_product":"aws-s3","iam_region":"us-east-1","iam_role":"tester","iam_vendor":"aws","max_use":200,"max_lifetime":120000,"name":"new-test-backend","override_host":"www.example.com","port":1234,"prefer_ipv6":"1","share_key":"sharedkey","ssl_check_cert":"0","ssl_ciphers":"HIGH","ssl_enable_pq_kex":true,"ssl_sni_hostname":"ssl-hostname-updated.com"}'
+    body: '{"iam_external_id":"aws-external-id","iam_product":"aws-s3","iam_region":"us-east-1","iam_role":"tester","iam_vendor":"aws","max_use":200,"max_lifetime":120000,"name":"new-test-backend","override_host":"www.example.com","port":1234,"prefer_ipv6":"1","ssl_check_cert":"0","ssl_ciphers":"HIGH","ssl_enable_pq_kex":true,"ssl_sni_hostname":"ssl-hostname-updated.com","share_key":"sharedkey"}'
     form: {}
     headers:
       Accept:
@@ -11,10 +11,10 @@ interactions:
       - application/json
       User-Agent:
       - FastlyGo/19.4.0 (+github.com/fastly/go-fastly; go1.27.1)
-    url: https://api.fastly.com/service/kKJb5bOFI47uHeBVluGfX1/version/233/backend/test-backend
+    url: https://api.fastly.com/service/kKJb5bOFI47uHeBVluGfX1/version/235/backend/test-backend
     method: PUT
   response:
-    body: '{"deleted_at":null,"ssl_ciphers":"HIGH","prefer_ipv6":true,"ssl_check_cert":false,"updated_at":"2026-12-03T22:54:37Z","ipv4":null,"iam_role":"tester","iam_idp":null,"min_tls_version":null,"max_lifetime":120000,"version":233,"error_threshold":0,"client_cert":null,"iam_external_id":"aws-external-id","tcp_keepalive_time":null,"tcp_keepalive_enable":null,"ssl_ca_cert":null,"ssl_hostname":null,"ssl_enable_pq_kex":true,"name":"new-test-backend","iam_product":"aws-s3","tcp_keepalive_probes":null,"comment":"","ssl_sni_hostname":"ssl-hostname-updated.com","address":"integ-test.go-fastly.com","max_conn":200,"use_ssl":false,"hostname":"integ-test.go-fastly.com","first_byte_timeout":15000,"share_key":"sharedkey","iam_region":"us-east-1","keepalive_time":null,"ssl_client_key":null,"request_condition":"","auto_loadbalance":false,"override_host":"www.example.com","service_id":"kKJb5bOFI47uHeBVluGfX1","tcp_keepalive_interval":null,"created_at":"2026-12-03T22:54:37Z","ipv6":null,"iam_vendor":"aws","shield":null,"between_bytes_timeout":10000,"max_tls_version":null,"connect_timeout":1500,"max_use":200,"weight":100,"ssl_client_cert":null,"healthcheck":null,"port":1234,"ssl_cert_hostname":null}'
+    body: '{"service_id":"kKJb5bOFI47uHeBVluGfX1","ssl_sni_hostname":"ssl-hostname-updated.com","tcp_keepalive_time":null,"ssl_client_cert":null,"ipv4":null,"max_tls_version":null,"iam_product":"aws-s3","max_use":200,"updated_at":"2026-12-03T23:15:43Z","auto_loadbalance":false,"tcp_keepalive_enable":null,"healthcheck":null,"version":235,"comment":"","between_bytes_timeout":10000,"deleted_at":null,"iam_role":"tester","hostname":"integ-test.go-fastly.com","ssl_check_cert":false,"max_conn":200,"min_tls_version":null,"shield":null,"name":"new-test-backend","iam_external_id":"aws-external-id","created_at":"2026-12-03T23:15:43Z","prefer_ipv6":true,"port":1234,"request_condition":"","first_byte_timeout":15000,"ssl_cert_hostname":null,"iam_idp":null,"max_lifetime":120000,"ssl_client_key":null,"ssl_ca_cert":null,"share_key":"sharedkey","tcp_keepalive_interval":null,"address":"integ-test.go-fastly.com","tcp_keepalive_probes":null,"ssl_ciphers":"HIGH","error_threshold":0,"ssl_enable_pq_kex":true,"use_ssl":false,"iam_vendor":"aws","connect_timeout":1500,"iam_region":"us-east-1","override_host":"www.example.com","client_cert":null,"keepalive_time":null,"ssl_hostname":null,"weight":100,"ipv6":null}'
     headers:
       Accept-Ranges:
       - bytes
@@ -23,11 +23,11 @@ interactions:
       Content-Type:
       - application/json
       Date:
-      - Thu, 03 Dec 2026 22:54:38 GMT
+      - Thu, 03 Dec 2026 23:15:44 GMT
       Fastly-Ratelimit-Remaining:
-      - "9848"
+      - "9915"
       Fastly-Ratelimit-Reset:
-      - "1796338800"
+      - "1796342400"
       Pragma:
       - no-cache
       Server:
@@ -45,11 +45,11 @@ interactions:
       X-Cache-Hits:
       - 0, 0
       X-Envoy-Upstream-Service-Time:
-      - "306"
+      - "308"
       X-Served-By:
-      - cache-chi-kmdw8640084-CHI, cache-ewr-kewr1740060-EWR
+      - cache-chi-kigq8000055-CHI, cache-ewr-kewr1740030-EWR
       X-Timer:
-      - S1796338478.365313,VS0,VE333
+      - S1796339744.964988,VS0,VE339
     status: 200 OK
     code: 200
     duration: ""

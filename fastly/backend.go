@@ -328,7 +328,8 @@ type UpdateBackendInput struct {
 	// RequestCondition is the name of a Condition, which if satisfied, will select this backend during a request.
 	RequestCondition *string `json:"request_condition,omitempty"`
 	// ShareKey is a value that when shared across backends will enable those backends to share the same health check.
-	ShareKey *string `json:"share_key"`
+	// Set it to "" to clear it (it is sent as null).
+	ShareKey *string `json:"share_key,omitempty"`
 	// SSLCACert is a CA certificate attached to origin.
 	SSLCACert *string `json:"ssl_ca_cert,omitempty"`
 	// SSLCertHostname is an overrides ssl_hostname, but only for cert verification.
@@ -367,6 +368,28 @@ type UpdateBackendInput struct {
 	Weight *int `json:"weight,omitempty"`
 }
 
+// updateBackendBody is the JSON body sent by UpdateBackend. Its ShareKey
+// takes precedence over the embedded UpdateBackendInput.ShareKey, so that ""
+// can be sent as null (which clears share_key) while an unset ShareKey is
+// still omitted.
+type updateBackendBody struct {
+	*UpdateBackendInput
+	ShareKey *Nullable[string] `json:"share_key,omitempty"`
+}
+
+// newUpdateBackendBody builds the JSON body for UpdateBackend.
+func newUpdateBackendBody(i *UpdateBackendInput) updateBackendBody {
+	body := updateBackendBody{UpdateBackendInput: i}
+	if i.ShareKey != nil {
+		if *i.ShareKey == "" {
+			body.ShareKey = NullValue[string]()
+		} else {
+			body.ShareKey = NewNullable(*i.ShareKey)
+		}
+	}
+	return body
+}
+
 // UpdateBackend updates the specified resource.
 func (c *Client) UpdateBackend(ctx context.Context, i *UpdateBackendInput) (*Backend, error) {
 	if i.Name == "" {
@@ -396,7 +419,6 @@ func (c *Client) UpdateBackend(ctx context.Context, i *UpdateBackendInput) (*Bac
 		&in.NewName,
 		&in.OverrideHost,
 		&in.RequestCondition,
-		&in.ShareKey,
 		&in.SSLCACert,
 		&in.SSLCertHostname,
 		&in.SSLCiphers,
@@ -406,7 +428,7 @@ func (c *Client) UpdateBackend(ctx context.Context, i *UpdateBackendInput) (*Bac
 		&in.Shield,
 	)
 
-	resp, err := c.PutJSON(ctx, path, &in, CreateRequestOptions())
+	resp, err := c.PutJSON(ctx, path, newUpdateBackendBody(&in), CreateRequestOptions())
 	if err != nil {
 		return nil, err
 	}

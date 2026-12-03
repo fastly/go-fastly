@@ -2,6 +2,7 @@ package fastly
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"testing"
 )
@@ -194,9 +195,13 @@ func TestClient_Backends_Compute(t *testing.T) {
 	if *ub.Port != 1234 {
 		t.Errorf("bad port: %d", *ub.Port)
 	}
+	if ub.ShareKey == nil || *ub.ShareKey != "sharedkey" {
+		t.Errorf("bad share_key: %v", ub.ShareKey) // not set in this update, so this verifies it is unchanged
+	}
 
 	// NOTE: The following test validates empty strings are NOT sent (so the
-	// field is left unchanged), while other zero values (e.g. Port) ARE sent.
+	// field is left unchanged), except ShareKey, which is sent as null to clear
+	// it. Other zero values (e.g. Port) ARE sent.
 	Record(t, "backends/compute/update_allow_empty_values", func(c *Client) {
 		ub, err = c.UpdateBackend(context.TODO(), &UpdateBackendInput{
 			ServiceID:      TestComputeServiceID,
@@ -216,8 +221,8 @@ func TestClient_Backends_Compute(t *testing.T) {
 	if *ub.Port != 0 {
 		t.Errorf("bad port: %d", *ub.Port)
 	}
-	if ub.ShareKey == nil || *ub.ShareKey != "sharedkey" {
-		t.Errorf("bad share_key: %v", ub.ShareKey) // "" is omitted, so this verifies the value is unchanged
+	if ub.ShareKey != nil {
+		t.Errorf("bad share_key: %q", *ub.ShareKey) // set to "sharedkey" in update, so this verifies "" clears it
 	}
 
 	// Delete
@@ -454,6 +459,37 @@ func TestClient_Backends_CDN(t *testing.T) {
 		t.Errorf("bad iam_vendor: %q", *ub.IAMVendor)
 	}
 
+	// NOTE: The following test validates that updating an unrelated field does
+	// not change share_key. It reads the backend back to verify the value the
+	// API stored, not just the update response.
+	Record(t, "backends/update_unrelated_field", func(c *Client) {
+		ub, err = c.UpdateBackend(context.TODO(), &UpdateBackendInput{
+			ServiceID:      TestDeliveryServiceID,
+			ServiceVersion: *tv.Number,
+			Name:           "new-test-backend",
+			Weight:         new(50),
+		})
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if ub.Weight == nil || *ub.Weight != 50 {
+		t.Errorf("bad weight: %v", ub.Weight)
+	}
+	Record(t, "backends/get_after_unrelated_update", func(c *Client) {
+		nb, err = c.GetBackend(context.TODO(), &GetBackendInput{
+			ServiceID:      TestDeliveryServiceID,
+			ServiceVersion: *tv.Number,
+			Name:           "new-test-backend",
+		})
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if nb.ShareKey == nil || *nb.ShareKey != "sharedkey" {
+		t.Errorf("bad share_key: %v", nb.ShareKey) // set to "sharedkey" in update and not sent here, so this verifies it is unchanged
+	}
+
 	// NOTE: The following test validates empty values are NOT sent.
 	Record(t, "backends/update_ignore_empty_values", func(c *Client) {
 		ub, err = c.UpdateBackend(context.TODO(), &UpdateBackendInput{
@@ -471,9 +507,13 @@ func TestClient_Backends_CDN(t *testing.T) {
 	if *ub.Port != 1234 {
 		t.Errorf("bad port: %d", *ub.Port)
 	}
+	if ub.ShareKey == nil || *ub.ShareKey != "sharedkey" {
+		t.Errorf("bad share_key: %v", ub.ShareKey) // not set in this update, so this verifies it is unchanged
+	}
 
 	// NOTE: The following test validates empty strings are NOT sent (so the
-	// field is left unchanged), while other zero values (e.g. Port) ARE sent.
+	// field is left unchanged), except ShareKey, which is sent as null to clear
+	// it. Other zero values (e.g. Port) ARE sent.
 	Record(t, "backends/update_allow_empty_values", func(c *Client) {
 		ub, err = c.UpdateBackend(context.TODO(), &UpdateBackendInput{
 			ServiceID:      TestDeliveryServiceID,
@@ -493,8 +533,8 @@ func TestClient_Backends_CDN(t *testing.T) {
 	if *ub.Port != 0 {
 		t.Errorf("bad port: %d", *ub.Port)
 	}
-	if ub.ShareKey == nil || *ub.ShareKey != "sharedkey" {
-		t.Errorf("bad share_key: %v", ub.ShareKey) // "" is omitted, so this verifies the value is unchanged
+	if ub.ShareKey != nil {
+		t.Errorf("bad share_key: %q", *ub.ShareKey) // set to "sharedkey" in update, so this verifies "" clears it
 	}
 
 	Record(t, "backends/update_disable_ssl_enable_pq_kex", func(c *Client) {
@@ -682,5 +722,54 @@ func TestOmitEmptyStrings(t *testing.T) {
 	}
 	if in.Shield != nil {
 		t.Errorf("expected shield to stay nil, got %q", *in.Shield)
+	}
+}
+
+func TestUpdateBackendInput_unsetShareKey(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name     string
+		shareKey *string
+		want     any
+		present  bool
+	}{
+		// An update that does not set ShareKey must not send share_key,
+		// otherwise it clears the share_key of any backend that is updated.
+		{name: "unset is omitted", shareKey: nil, present: false},
+		{name: "empty string is sent as null", shareKey: new(""), want: nil, present: true},
+		{name: "value is sent as is", shareKey: new("abc"), want: "abc", present: true},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+
+			b, err := json.Marshal(newUpdateBackendBody(&UpdateBackendInput{
+				Name:           "backend",
+				ServiceID:      "service",
+				ServiceVersion: 1,
+				ShareKey:       tt.shareKey,
+				Weight:         new(50),
+			}))
+			if err != nil {
+				t.Fatal(err)
+			}
+
+			var got map[string]any
+			if err := json.Unmarshal(b, &got); err != nil {
+				t.Fatal(err)
+			}
+			v, ok := got["share_key"]
+			if ok != tt.present {
+				t.Fatalf("expected share_key present=%t, got %s", tt.present, b)
+			}
+			if ok && v != tt.want {
+				t.Errorf("expected share_key %v, got %v in %s", tt.want, v, b)
+			}
+			if got["weight"] != float64(50) {
+				t.Errorf("expected weight 50, got %s", b)
+			}
+		})
 	}
 }
