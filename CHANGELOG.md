@@ -10,7 +10,7 @@
 
 ### Bug fixes:
 
-- fix(backend): send empty strings as `null` in `CreateBackend` and `UpdateBackend` JSON bodies, so an empty string clears fields such as `share_key` again, and send `CreateBackend` as JSON so `ssl_enable_pq_kex` can be set on create ([#923](https://github.com/fastly/go-fastly/pull/923))
+- fix(backend): omit empty strings from `CreateBackend` and `UpdateBackend` JSON bodies, which the API rejects for fields such as `share_key`, and send `CreateBackend` as JSON so `ssl_enable_pq_kex` can be set on create ([#923](https://github.com/fastly/go-fastly/pull/923))
 
 ### Dependencies:
 

@@ -2,7 +2,6 @@ package fastly
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"testing"
 )
@@ -196,11 +195,8 @@ func TestClient_Backends_Compute(t *testing.T) {
 		t.Errorf("bad port: %d", *ub.Port)
 	}
 
-	// NOTE: The following test validates empty values ARE sent.
-	//
-	// e.g. Although OverrideHost and Port are set to the type's zero values, and
-	// the UpdateBackendInput struct fields set omitempty, they're pointer types
-	// and so the JSON unmarshal recognises that empty values are allowed.
+	// NOTE: The following test validates empty strings are NOT sent (so the
+	// field is left unchanged), while other zero values (e.g. Port) ARE sent.
 	Record(t, "backends/compute/update_allow_empty_values", func(c *Client) {
 		ub, err = c.UpdateBackend(context.TODO(), &UpdateBackendInput{
 			ServiceID:      TestComputeServiceID,
@@ -214,14 +210,14 @@ func TestClient_Backends_Compute(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if ub.OverrideHost != nil {
-		t.Errorf("bad override_host: %q", *ub.OverrideHost)
+	if ub.OverrideHost == nil || *ub.OverrideHost != "www.example.com" {
+		t.Errorf("bad override_host: %v", ub.OverrideHost) // "" is omitted, so this verifies the value is unchanged
 	}
 	if *ub.Port != 0 {
 		t.Errorf("bad port: %d", *ub.Port)
 	}
-	if ub.ShareKey != nil {
-		t.Errorf("bad share_key: %q", *ub.ShareKey) // set to "sharedkey" in update, so this verifies "" clears it
+	if ub.ShareKey == nil || *ub.ShareKey != "sharedkey" {
+		t.Errorf("bad share_key: %v", ub.ShareKey) // "" is omitted, so this verifies the value is unchanged
 	}
 
 	// Delete
@@ -261,8 +257,8 @@ func TestClient_Backends_CDN(t *testing.T) {
 			SSLCheckCert:   new(Compatibool(false)),
 			SSLCiphers:     new("DHE-RSA-AES256-SHA:DHE-RSA-CAMELLIA256-SHA:AES256-GCM-SHA384"),
 			SSLSNIHostname: new("ssl-hostname.com"),
-			// These validate that empty strings are still accepted in the JSON
-			// body (they are sent as null).
+			// These validate that empty strings are omitted from the JSON body
+			// (the API rejects some of them, e.g. share_key).
 			HealthCheck:      new(""),
 			RequestCondition: new(""),
 			Shield:           new(""),
@@ -476,11 +472,8 @@ func TestClient_Backends_CDN(t *testing.T) {
 		t.Errorf("bad port: %d", *ub.Port)
 	}
 
-	// NOTE: The following test validates empty values ARE sent.
-	//
-	// e.g. Although OverrideHost and Port are set to the type's zero values, and
-	// the UpdateBackendInput struct fields set omitempty, they're pointer types
-	// and so the JSON unmarshal recognises that empty values are allowed.
+	// NOTE: The following test validates empty strings are NOT sent (so the
+	// field is left unchanged), while other zero values (e.g. Port) ARE sent.
 	Record(t, "backends/update_allow_empty_values", func(c *Client) {
 		ub, err = c.UpdateBackend(context.TODO(), &UpdateBackendInput{
 			ServiceID:      TestDeliveryServiceID,
@@ -494,45 +487,37 @@ func TestClient_Backends_CDN(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if ub.OverrideHost != nil {
-		t.Errorf("bad override_host: %q", *ub.OverrideHost)
+	if ub.OverrideHost == nil || *ub.OverrideHost != "www.example.com" {
+		t.Errorf("bad override_host: %v", ub.OverrideHost) // "" is omitted, so this verifies the value is unchanged
 	}
 	if *ub.Port != 0 {
 		t.Errorf("bad port: %d", *ub.Port)
 	}
-	if ub.ShareKey != nil {
-		t.Errorf("bad share_key: %q", *ub.ShareKey) // set to "sharedkey" in update, so this verifies "" clears it
+	if ub.ShareKey == nil || *ub.ShareKey != "sharedkey" {
+		t.Errorf("bad share_key: %v", ub.ShareKey) // "" is omitted, so this verifies the value is unchanged
 	}
 
-	// Set share_key and ssl_enable_pq_kex again, so the next step can verify
-	// both are cleared in a single request.
-	Record(t, "backends/update_restore_share_key", func(c *Client) {
+	Record(t, "backends/update_disable_ssl_enable_pq_kex", func(c *Client) {
 		ub, err = c.UpdateBackend(context.TODO(), &UpdateBackendInput{
 			ServiceID:      TestDeliveryServiceID,
 			ServiceVersion: *tv.Number,
 			Name:           "new-test-backend",
-			ShareKey:       new("sharedkey"),
 			SSLEnablePQKEX: NewNullable(false),
 		})
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if ub.ShareKey == nil || *ub.ShareKey != "sharedkey" {
-		t.Errorf("bad share_key: %v", ub.ShareKey)
-	}
 	if ub.SSLEnablePQKEX == nil || *ub.SSLEnablePQKEX {
 		t.Errorf("bad ssl_enable_pq_kex: %v", ub.SSLEnablePQKEX) // true before this step, so this verifies the update to false
 	}
 
-	// NOTE: The following test validates SSLEnablePQKEX can be reset to null,
-	// and that an empty string still clears a field in the same request.
+	// NOTE: The following test validates SSLEnablePQKEX can be reset to null.
 	Record(t, "backends/update_null_ssl_enable_pq_kex", func(c *Client) {
 		ub, err = c.UpdateBackend(context.TODO(), &UpdateBackendInput{
 			ServiceID:      TestDeliveryServiceID,
 			ServiceVersion: *tv.Number,
 			Name:           "new-test-backend",
-			ShareKey:       new(""),
 			SSLEnablePQKEX: NullValue[bool](),
 		})
 	})
@@ -541,9 +526,6 @@ func TestClient_Backends_CDN(t *testing.T) {
 	}
 	if ub.SSLEnablePQKEX != nil {
 		t.Errorf("bad ssl_enable_pq_kex: %t", *ub.SSLEnablePQKEX) // false before this step, so this verifies false -> null
-	}
-	if ub.ShareKey != nil {
-		t.Errorf("bad share_key: %q", *ub.ShareKey)
 	}
 
 	// Delete
@@ -679,81 +661,26 @@ func TestClient_DeleteBackend_validation(t *testing.T) {
 	}
 }
 
-func TestUpdateBackendInput_MarshalJSON(t *testing.T) {
+func TestOmitEmptyStrings(t *testing.T) {
 	t.Parallel()
 
-	b, err := json.Marshal(&UpdateBackendInput{
-		Name:           "backend",
-		ServiceID:      "service",
-		ServiceVersion: 1,
-		Comment:        new(""),
-		OverrideHost:   new("example.com"),
-		Port:           new(0),
-		ShareKey:       new(""),
-		Shield:         new(""),
-		SSLEnablePQKEX: NullValue[bool](),
-	})
-	if err != nil {
-		t.Fatal(err)
+	in := UpdateBackendInput{
+		Comment:      new(""),
+		OverrideHost: new("example.com"),
+		ShareKey:     new(""),
 	}
+	omitEmptyStrings(&in.Comment, &in.OverrideHost, &in.ShareKey, &in.Shield)
 
-	var got map[string]any
-	if err := json.Unmarshal(b, &got); err != nil {
-		t.Fatal(err)
+	if in.Comment != nil {
+		t.Errorf("expected comment to be nil, got %q", *in.Comment)
 	}
-
-	want := map[string]any{
-		"comment":           "", // not clearable, so "" is sent as is
-		"override_host":     "example.com",
-		"port":              float64(0),
-		"share_key":         nil,
-		"shield":            nil,
-		"ssl_enable_pq_kex": nil,
+	if in.OverrideHost == nil || *in.OverrideHost != "example.com" {
+		t.Errorf("expected override_host to be unchanged, got %v", in.OverrideHost)
 	}
-	if len(got) != len(want) {
-		t.Fatalf("expected keys %v, got %s", want, b)
+	if in.ShareKey != nil {
+		t.Errorf("expected share_key to be nil, got %q", *in.ShareKey)
 	}
-	for k, v := range want {
-		gv, ok := got[k]
-		if !ok || gv != v {
-			t.Errorf("%s: expected %v, got %v (present=%t)", k, v, gv, ok)
-		}
-	}
-}
-
-func TestCreateBackendInput_MarshalJSON(t *testing.T) {
-	t.Parallel()
-
-	b, err := json.Marshal(&CreateBackendInput{
-		ServiceID:      "service",
-		ServiceVersion: 1,
-		Comment:        new(""),
-		Name:           new("backend"),
-		Shield:         new(""),
-		SSLEnablePQKEX: new(false),
-	})
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	var got map[string]any
-	if err := json.Unmarshal(b, &got); err != nil {
-		t.Fatal(err)
-	}
-
-	want := map[string]any{
-		"comment":           "", // not clearable, so "" is sent as is
-		"name":              "backend",
-		"shield":            nil,
-		"ssl_enable_pq_kex": false,
-	}
-	if len(got) != len(want) {
-		t.Fatalf("expected keys %v, got %s", want, b)
-	}
-	for k, v := range want {
-		gv, ok := got[k]
-		if !ok || gv != v {
-			t.Errorf("%s: expected %v, got %v (present=%t)", k, v, gv, ok)
-		}
+	if in.Shield != nil {
+		t.Errorf("expected shield to stay nil, got %q", *in.Shield)
 	}
 }
