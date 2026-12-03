@@ -2,7 +2,7 @@
 version: 1
 interactions:
 - request:
-    body: address=integ-test.go-fastly.com&connect_timeout=1500&max_lifetime=60000&max_use=100&name=test-backend&override_host=origin.example.com&ssl_check_cert=0&ssl_ciphers=DHE-RSA-AES256-SHA%3ADHE-RSA-CAMELLIA256-SHA%3AAES256-GCM-SHA384&ssl_sni_hostname=ssl-hostname.com
+    body: address=integ-test.go-fastly.com&connect_timeout=1500&max_lifetime=60000&max_use=100&name=test-backend&override_host=origin.example.com&ssl_check_cert=0&ssl_ciphers=DHE-RSA-AES256-SHA%3ADHE-RSA-CAMELLIA256-SHA%3AAES256-GCM-SHA384&ssl_enable_pq_kex=true&ssl_sni_hostname=ssl-hostname.com
     form:
       address:
       - integ-test.go-fastly.com
@@ -20,17 +20,19 @@ interactions:
       - "0"
       ssl_ciphers:
       - DHE-RSA-AES256-SHA:DHE-RSA-CAMELLIA256-SHA:AES256-GCM-SHA384
+      ssl_enable_pq_kex:
+      - "true"
       ssl_sni_hostname:
       - ssl-hostname.com
     headers:
       Content-Type:
       - application/x-www-form-urlencoded
       User-Agent:
-      - FastlyGo/19.0.0 (+github.com/fastly/go-fastly; go1.26.10)
-    url: https://api.fastly.com/service/kKJb5bOFI47uHeBVluGfX1/version/213/backend
+      - FastlyGo/19.3.1 (+github.com/fastly/go-fastly; go1.27.1)
+    url: https://api.fastly.com/service/kKJb5bOFI47uHeBVluGfX1/version/226/backend
     method: POST
   response:
-    body: '{"address":"integ-test.go-fastly.com","connect_timeout":1500,"max_lifetime":60000,"max_use":100,"name":"test-backend","override_host":"origin.example.com","ssl_check_cert":false,"ssl_ciphers":"DHE-RSA-AES256-SHA:DHE-RSA-CAMELLIA256-SHA:AES256-GCM-SHA384","ssl_sni_hostname":"ssl-hostname.com","service_id":"kKJb5bOFI47uHeBVluGfX1","version":213,"iam_vendor":null,"ssl_cert_hostname":null,"first_byte_timeout":15000,"ssl_ca_cert":null,"ssl_client_cert":null,"min_tls_version":null,"weight":100,"iam_role":null,"share_key":null,"port":80,"tcp_keepalive_time":null,"iam_product":null,"tcp_keepalive_probes":null,"ipv6":null,"between_bytes_timeout":10000,"ipv4":null,"comment":"","keepalive_time":null,"iam_idp":null,"error_threshold":0,"healthcheck":null,"client_cert":null,"max_conn":200,"updated_at":"2026-11-05T20:36:01Z","iam_region":null,"ssl_client_key":null,"auto_loadbalance":false,"request_condition":"","prefer_ipv6":false,"tcp_keepalive_enable":null,"iam_external_id":null,"use_ssl":false,"max_tls_version":null,"hostname":"integ-test.go-fastly.com","created_at":"2026-11-05T20:36:01Z","ssl_hostname":null,"tcp_keepalive_interval":null,"deleted_at":null,"shield":null}'
+    body: '{"address":"integ-test.go-fastly.com","connect_timeout":1500,"max_lifetime":60000,"max_use":100,"name":"test-backend","override_host":"origin.example.com","ssl_check_cert":false,"ssl_ciphers":"DHE-RSA-AES256-SHA:DHE-RSA-CAMELLIA256-SHA:AES256-GCM-SHA384","ssl_enable_pq_kex":true,"ssl_sni_hostname":"ssl-hostname.com","service_id":"kKJb5bOFI47uHeBVluGfX1","version":226,"tcp_keepalive_probes":null,"weight":100,"ssl_cert_hostname":null,"hostname":"integ-test.go-fastly.com","ssl_client_key":null,"error_threshold":0,"use_ssl":false,"tcp_keepalive_enable":null,"created_at":"2026-12-03T15:46:02Z","deleted_at":null,"max_tls_version":null,"iam_vendor":null,"tcp_keepalive_time":null,"tcp_keepalive_interval":null,"ssl_ca_cert":null,"iam_role":null,"comment":"","prefer_ipv6":false,"healthcheck":null,"iam_product":null,"first_byte_timeout":15000,"ipv6":null,"between_bytes_timeout":10000,"iam_external_id":null,"ipv4":null,"iam_idp":null,"ssl_client_cert":null,"auto_loadbalance":false,"port":80,"iam_region":null,"updated_at":"2026-12-03T15:46:02Z","shield":null,"ssl_hostname":null,"min_tls_version":null,"share_key":null,"max_conn":200,"client_cert":null,"request_condition":"","keepalive_time":null}'
     headers:
       Accept-Ranges:
       - bytes
@@ -39,11 +41,11 @@ interactions:
       Content-Type:
       - application/json
       Date:
-      - Thu, 05 Nov 2026 20:36:01 GMT
+      - Thu, 03 Dec 2026 15:46:03 GMT
       Fastly-Ratelimit-Remaining:
-      - "9998"
+      - "9927"
       Fastly-Ratelimit-Reset:
-      - "1793912400"
+      - "1796313600"
       Pragma:
       - no-cache
       Server:
@@ -61,11 +63,11 @@ interactions:
       X-Cache-Hits:
       - 0, 0
       X-Envoy-Upstream-Service-Time:
-      - "335"
+      - "286"
       X-Served-By:
-      - cache-chi-klot8100148-CHI, cache-nyc-kteb1890097-NYC
+      - cache-chi-kigq8000173-CHI, cache-ewr-kewr1740085-EWR
       X-Timer:
-      - S1793910962.573933,VS0,VE374
+      - S1796312763.693517,VS0,VE321
     status: 200 OK
     code: 200
     duration: ""

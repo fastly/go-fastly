@@ -66,6 +66,15 @@ func NewNullable[T any](v T) *Nullable[T] {
 	return &Nullable[T]{value: &v}
 }
 
+// ToNullable converts *T to *Nullable[T]. A nil pointer returns a Nullable
+// that serializes to null; otherwise the pointed-to value is used.
+func ToNullable[T any](v *T) *Nullable[T] {
+	if v == nil {
+		return NullValue[T]()
+	}
+	return NewNullable(*v)
+}
+
 // MarshalJSON implements the json.Marshaler interface.
 func (n Nullable[T]) MarshalJSON() ([]byte, error) {
 	if n.value == nil {

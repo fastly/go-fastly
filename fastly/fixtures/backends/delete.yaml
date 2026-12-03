@@ -6,8 +6,8 @@ interactions:
     form: {}
     headers:
       User-Agent:
-      - FastlyGo/19.0.0 (+github.com/fastly/go-fastly; go1.26.10)
-    url: https://api.fastly.com/service/kKJb5bOFI47uHeBVluGfX1/version/213/backend/new-test-backend
+      - FastlyGo/19.3.1 (+github.com/fastly/go-fastly; go1.27.1)
+    url: https://api.fastly.com/service/kKJb5bOFI47uHeBVluGfX1/version/226/backend/new-test-backend
     method: DELETE
   response:
     body: '{"status":"ok"}'
@@ -19,11 +19,11 @@ interactions:
       Content-Type:
       - application/json
       Date:
-      - Thu, 05 Nov 2026 20:36:03 GMT
+      - Thu, 03 Dec 2026 15:46:06 GMT
       Fastly-Ratelimit-Remaining:
-      - "9994"
+      - "9918"
       Fastly-Ratelimit-Reset:
-      - "1793912400"
+      - "1796313600"
       Pragma:
       - no-cache
       Server:
@@ -41,11 +41,11 @@ interactions:
       X-Cache-Hits:
       - 0, 0
       X-Envoy-Upstream-Service-Time:
-      - "328"
+      - "305"
       X-Served-By:
-      - cache-chi-kigq8000105-CHI, cache-nyc-kteb1890097-NYC
+      - cache-chi-klot8100106-CHI, cache-ewr-kewr1740085-EWR
       X-Timer:
-      - S1793910963.359879,VS0,VE358
+      - S1796312766.388598,VS0,VE336
     status: 200 OK
     code: 200
     duration: ""

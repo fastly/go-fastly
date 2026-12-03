@@ -442,3 +442,31 @@ type errorReader struct{}
 func (errorReader) Read(_ []byte) (int, error) {
 	return 0, errors.New("read error")
 }
+
+func TestToNullable(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name  string
+		input *bool
+		want  string
+	}{
+		{name: "nil serializes to null", input: nil, want: "null"},
+		{name: "true serializes to true", input: new(true), want: "true"},
+		{name: "false serializes to false", input: new(false), want: "false"},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+
+			got, err := json.Marshal(ToNullable(tt.input))
+			if err != nil {
+				t.Fatalf("unexpected error: %v", err)
+			}
+			if string(got) != tt.want {
+				t.Errorf("expected %s, got %s", tt.want, string(got))
+			}
+		})
+	}
+}

@@ -8,11 +8,11 @@ interactions:
       Content-Type:
       - application/x-www-form-urlencoded
       User-Agent:
-      - FastlyGo/12.1.0 (+github.com/fastly/go-fastly; go1.26.2)
+      - FastlyGo/19.3.1 (+github.com/fastly/go-fastly; go1.27.1)
     url: https://api.fastly.com/service/XsjdElScZGjmfCcTwsYRC1/version
     method: POST
   response:
-    body: '{"service_id":"XsjdElScZGjmfCcTwsYRC1","number":62}'
+    body: '{"service_id":"XsjdElScZGjmfCcTwsYRC1","number":128}'
     headers:
       Accept-Ranges:
       - bytes
@@ -21,15 +21,15 @@ interactions:
       Content-Type:
       - application/json
       Date:
-      - Wed, 06 May 2026 18:11:07 GMT
+      - Thu, 03 Dec 2026 15:46:03 GMT
       Fastly-Ratelimit-Remaining:
-      - "9997"
+      - "9926"
       Fastly-Ratelimit-Reset:
-      - "1778094000"
+      - "1796313600"
       Pragma:
       - no-cache
       Server:
-      - fastly
+      - fastly istio-envoy
       Status:
       - 200 OK
       Strict-Transport-Security:
@@ -42,10 +42,12 @@ interactions:
       - MISS, MISS
       X-Cache-Hits:
       - 0, 0
+      X-Envoy-Upstream-Service-Time:
+      - "344"
       X-Served-By:
-      - cache-chi-klot8100121-CHI, cache-ewr-kewr1740088-EWR
+      - cache-chi-kigq8000087-CHI, cache-ewr-kewr1740085-EWR
       X-Timer:
-      - S1778091067.094904,VS0,VE526
+      - S1796312763.089661,VS0,VE373
     status: 200 OK
     code: 200
     duration: ""
