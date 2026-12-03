@@ -261,8 +261,8 @@ func TestClient_Backends_CDN(t *testing.T) {
 			SSLCheckCert:   new(Compatibool(false)),
 			SSLCiphers:     new("DHE-RSA-AES256-SHA:DHE-RSA-CAMELLIA256-SHA:AES256-GCM-SHA384"),
 			SSLSNIHostname: new("ssl-hostname.com"),
-			// Setting SSLEnablePQKEX sends a JSON body, so these validate that
-			// empty strings are still accepted (they are sent as null).
+			// These validate that empty strings are still accepted in the JSON
+			// body (they are sent as null).
 			HealthCheck:      new(""),
 			RequestCondition: new(""),
 			Shield:           new(""),
@@ -321,7 +321,7 @@ func TestClient_Backends_CDN(t *testing.T) {
 		t.Errorf("bad ssl_sni_hostname: %q", *b.SSLSNIHostname)
 	}
 	if b.SSLEnablePQKEX == nil {
-		t.Errorf("bad ssl_enable_pq_kex: nil") // a form-encoded false is stored as null, so this verifies the JSON body
+		t.Errorf("bad ssl_enable_pq_kex: nil") // verifies false is stored as false, not null
 	} else if *b.SSLEnablePQKEX {
 		t.Errorf("bad ssl_enable_pq_kex: %t", *b.SSLEnablePQKEX)
 	}
@@ -504,8 +504,8 @@ func TestClient_Backends_CDN(t *testing.T) {
 		t.Errorf("bad share_key: %q", *ub.ShareKey) // set to "sharedkey" in update, so this verifies "" clears it
 	}
 
-	// Set share_key and ssl_enable_pq_kex again (form body), so the next step
-	// can verify both are cleared in a single JSON request.
+	// Set share_key and ssl_enable_pq_kex again, so the next step can verify
+	// both are cleared in a single request.
 	Record(t, "backends/update_restore_share_key", func(c *Client) {
 		ub, err = c.UpdateBackend(context.TODO(), &UpdateBackendInput{
 			ServiceID:      TestDeliveryServiceID,
@@ -526,8 +526,7 @@ func TestClient_Backends_CDN(t *testing.T) {
 	}
 
 	// NOTE: The following test validates SSLEnablePQKEX can be reset to null,
-	// and that an empty string still clears a field in the same request. This
-	// is the only case where UpdateBackend sends a JSON body.
+	// and that an empty string still clears a field in the same request.
 	Record(t, "backends/update_null_ssl_enable_pq_kex", func(c *Client) {
 		ub, err = c.UpdateBackend(context.TODO(), &UpdateBackendInput{
 			ServiceID:      TestDeliveryServiceID,

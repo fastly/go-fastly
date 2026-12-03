@@ -4,7 +4,6 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"net/http"
 	"strconv"
 	"time"
 )
@@ -179,10 +178,8 @@ type CreateBackendInput struct {
 	Weight *int `json:"weight,omitempty" url:"weight,omitempty"`
 }
 
-// MarshalJSON implements the json.Marshaler interface.
-//
-// CreateBackend only sends a JSON body when SSLEnablePQKEX is set. See
-// UpdateBackendInput.MarshalJSON for why empty strings are sent as null.
+// MarshalJSON implements the json.Marshaler interface. Clearable string
+// fields set to "" are sent as null (see nullEmptyStrings).
 func (i CreateBackendInput) MarshalJSON() ([]byte, error) {
 	type alias CreateBackendInput
 	b, err := json.Marshal(alias(i))
@@ -212,10 +209,9 @@ func (i CreateBackendInput) MarshalJSON() ([]byte, error) {
 }
 
 // nullEmptyStrings rewrites the given keys of a JSON object to null when the
-// corresponding field is set to "". In a form body the API treats an empty
-// string as null, but in a JSON body it validates the empty string instead
-// (e.g. it rejects an empty share_key), so this keeps "" meaning "unset" in
-// both encodings.
+// corresponding field is set to "". In a JSON body the API validates an empty
+// string instead of treating it as null (e.g. it rejects an empty share_key),
+// so this keeps "" meaning "unset", as it did when backends were form-encoded.
 func nullEmptyStrings(b []byte, fields map[string]*string) ([]byte, error) {
 	var m map[string]json.RawMessage
 	if err := json.Unmarshal(b, &m); err != nil {
@@ -240,16 +236,7 @@ func (c *Client) CreateBackend(ctx context.Context, i *CreateBackendInput) (*Bac
 
 	path := ToSafeURL("service", i.ServiceID, "version", strconv.Itoa(i.ServiceVersion), "backend")
 
-	// The API stores a form-encoded ssl_enable_pq_kex=false as null, so a
-	// request that sets ssl_enable_pq_kex uses a JSON body. Every other create
-	// stays form-encoded, as it was before ssl_enable_pq_kex was added.
-	var resp *http.Response
-	var err error
-	if i.SSLEnablePQKEX != nil {
-		resp, err = c.PostJSON(ctx, path, i, CreateRequestOptions())
-	} else {
-		resp, err = c.PostForm(ctx, path, i, CreateRequestOptions())
-	}
+	resp, err := c.PostJSON(ctx, path, i, CreateRequestOptions())
 	if err != nil {
 		return nil, err
 	}
@@ -368,7 +355,7 @@ type UpdateBackendInput struct {
 	// SSLEnablePQKEX enables post-quantum key exchange for TLS connections to
 	// this backend. Use NullValue[bool]() (or ToNullable with a nil *bool) to
 	// reset it to null.
-	SSLEnablePQKEX *Nullable[bool] `json:"ssl_enable_pq_kex,omitempty" url:"ssl_enable_pq_kex,omitempty"`
+	SSLEnablePQKEX *Nullable[bool] `json:"ssl_enable_pq_kex,omitempty" url:"-"`
 	// SSLSNIHostname overrides ssl_hostname, but only for SNI in the handshake. Does not affect cert validation at all.
 	SSLSNIHostname *string `json:"ssl_sni_hostname,omitempty" url:"ssl_sni_hostname,omitempty"`
 	// ServiceID is the ID of the service (required).
@@ -391,10 +378,8 @@ type UpdateBackendInput struct {
 	Weight *int `json:"weight,omitempty" url:"weight,omitempty"`
 }
 
-// MarshalJSON implements the json.Marshaler interface.
-//
-// UpdateBackend only sends a JSON body when SSLEnablePQKEX is reset to null.
-// Clearable string fields set to "" are sent as null (see nullEmptyStrings).
+// MarshalJSON implements the json.Marshaler interface. Clearable string
+// fields set to "" are sent as null (see nullEmptyStrings).
 func (i UpdateBackendInput) MarshalJSON() ([]byte, error) {
 	type alias UpdateBackendInput
 	b, err := json.Marshal(alias(i))
@@ -438,18 +423,7 @@ func (c *Client) UpdateBackend(ctx context.Context, i *UpdateBackendInput) (*Bac
 
 	path := ToSafeURL("service", i.ServiceID, "version", strconv.Itoa(i.ServiceVersion), "backend", i.Name)
 
-	// The API does not interpret an empty form value as null for
-	// ssl_enable_pq_kex, so resetting it to null requires a JSON body.
-	// Every other update stays form-encoded, as it was before
-	// ssl_enable_pq_kex was added. See UpdateBackendInput.MarshalJSON for
-	// how empty strings are handled in the JSON body.
-	var resp *http.Response
-	var err error
-	if i.SSLEnablePQKEX != nil && i.SSLEnablePQKEX.value == nil {
-		resp, err = c.PutJSON(ctx, path, i, CreateRequestOptions())
-	} else {
-		resp, err = c.PutForm(ctx, path, i, CreateRequestOptions())
-	}
+	resp, err := c.PutJSON(ctx, path, i, CreateRequestOptions())
 	if err != nil {
 		return nil, err
 	}
