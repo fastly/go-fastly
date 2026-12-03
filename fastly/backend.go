@@ -189,17 +189,9 @@ func omitEmptyStrings(fields ...**string) {
 	}
 }
 
-// CreateBackend creates a new resource.
-func (c *Client) CreateBackend(ctx context.Context, i *CreateBackendInput) (*Backend, error) {
-	if i.ServiceID == "" {
-		return nil, ErrMissingServiceID
-	}
-	if i.ServiceVersion == 0 {
-		return nil, ErrMissingServiceVersion
-	}
-
-	path := ToSafeURL("service", i.ServiceID, "version", strconv.Itoa(i.ServiceVersion), "backend")
-
+// prepareCreateBackendInput returns a copy of i to send as the JSON body,
+// with empty optional string fields omitted.
+func prepareCreateBackendInput(i *CreateBackendInput) *CreateBackendInput {
 	in := *i
 	omitEmptyStrings(
 		&in.Address,
@@ -225,7 +217,21 @@ func (c *Client) CreateBackend(ctx context.Context, i *CreateBackendInput) (*Bac
 		&in.Shield,
 	)
 
-	resp, err := c.PostJSON(ctx, path, &in, CreateRequestOptions())
+	return &in
+}
+
+// CreateBackend creates a new resource.
+func (c *Client) CreateBackend(ctx context.Context, i *CreateBackendInput) (*Backend, error) {
+	if i.ServiceID == "" {
+		return nil, ErrMissingServiceID
+	}
+	if i.ServiceVersion == 0 {
+		return nil, ErrMissingServiceVersion
+	}
+
+	path := ToSafeURL("service", i.ServiceID, "version", strconv.Itoa(i.ServiceVersion), "backend")
+
+	resp, err := c.PostJSON(ctx, path, prepareCreateBackendInput(i), CreateRequestOptions())
 	if err != nil {
 		return nil, err
 	}
@@ -368,6 +374,36 @@ type UpdateBackendInput struct {
 	Weight *int `json:"weight,omitempty"`
 }
 
+// prepareUpdateBackendInput returns the JSON body for i, with empty optional
+// string fields omitted and an empty ShareKey sent as null.
+func prepareUpdateBackendInput(i *UpdateBackendInput) updateBackendBody {
+	in := *i
+	omitEmptyStrings(
+		&in.Address,
+		&in.Comment,
+		&in.HealthCheck,
+		&in.IAMExternalID,
+		&in.IAMProduct,
+		&in.IAMRegion,
+		&in.IAMRole,
+		&in.IAMVendor,
+		&in.MaxTLSVersion,
+		&in.MinTLSVersion,
+		&in.NewName,
+		&in.OverrideHost,
+		&in.RequestCondition,
+		&in.SSLCACert,
+		&in.SSLCertHostname,
+		&in.SSLCiphers,
+		&in.SSLClientCert,
+		&in.SSLClientKey,
+		&in.SSLSNIHostname,
+		&in.Shield,
+	)
+
+	return newUpdateBackendBody(&in)
+}
+
 // updateBackendBody is the JSON body sent by UpdateBackend. Its ShareKey
 // takes precedence over the embedded UpdateBackendInput.ShareKey, so that ""
 // can be sent as null (which clears share_key) while an unset ShareKey is
@@ -404,31 +440,7 @@ func (c *Client) UpdateBackend(ctx context.Context, i *UpdateBackendInput) (*Bac
 
 	path := ToSafeURL("service", i.ServiceID, "version", strconv.Itoa(i.ServiceVersion), "backend", i.Name)
 
-	in := *i
-	omitEmptyStrings(
-		&in.Address,
-		&in.Comment,
-		&in.HealthCheck,
-		&in.IAMExternalID,
-		&in.IAMProduct,
-		&in.IAMRegion,
-		&in.IAMRole,
-		&in.IAMVendor,
-		&in.MaxTLSVersion,
-		&in.MinTLSVersion,
-		&in.NewName,
-		&in.OverrideHost,
-		&in.RequestCondition,
-		&in.SSLCACert,
-		&in.SSLCertHostname,
-		&in.SSLCiphers,
-		&in.SSLClientCert,
-		&in.SSLClientKey,
-		&in.SSLSNIHostname,
-		&in.Shield,
-	)
-
-	resp, err := c.PutJSON(ctx, path, newUpdateBackendBody(&in), CreateRequestOptions())
+	resp, err := c.PutJSON(ctx, path, prepareUpdateBackendInput(i), CreateRequestOptions())
 	if err != nil {
 		return nil, err
 	}

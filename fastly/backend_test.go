@@ -4,6 +4,8 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"reflect"
+	"strings"
 	"testing"
 )
 
@@ -771,5 +773,89 @@ func TestUpdateBackendInput_unsetShareKey(t *testing.T) {
 				t.Errorf("expected weight 50, got %s", b)
 			}
 		})
+	}
+}
+
+// TestPrepareBackendInput_stringFields checks every *string field on the
+// create and update inputs, so a field missing from the omitEmptyStrings
+// lists (or mapped to the wrong JSON key) fails here.
+func TestPrepareBackendInput_stringFields(t *testing.T) {
+	t.Parallel()
+
+	operations := []struct {
+		name string
+		typ  reflect.Type
+		// body returns the JSON body sent for an input with field set to v.
+		body func(field string, v *string) any
+		// nullWhenEmpty lists JSON keys sent as null (not omitted) for "".
+		nullWhenEmpty map[string]bool
+	}{
+		{
+			name: "create",
+			typ:  reflect.TypeFor[CreateBackendInput](),
+			body: func(field string, v *string) any {
+				var in CreateBackendInput
+				reflect.ValueOf(&in).Elem().FieldByName(field).Set(reflect.ValueOf(v))
+				return prepareCreateBackendInput(&in)
+			},
+		},
+		{
+			name: "update",
+			typ:  reflect.TypeFor[UpdateBackendInput](),
+			body: func(field string, v *string) any {
+				var in UpdateBackendInput
+				reflect.ValueOf(&in).Elem().FieldByName(field).Set(reflect.ValueOf(v))
+				return prepareUpdateBackendInput(&in)
+			},
+			nullWhenEmpty: map[string]bool{"share_key": true},
+		},
+	}
+
+	stringPtr := reflect.TypeFor[*string]()
+
+	for _, op := range operations {
+		for f := range op.typ.Fields() {
+			if f.Type != stringPtr {
+				continue
+			}
+			key, _, _ := strings.Cut(f.Tag.Get("json"), ",")
+
+			tests := []struct {
+				name    string
+				value   *string
+				present bool
+				want    any
+			}{
+				{name: "nil", value: nil, present: false},
+				{name: "empty", value: new(""), present: op.nullWhenEmpty[key], want: nil},
+				{name: "non-empty", value: new("value"), present: true, want: "value"},
+			}
+
+			for _, tt := range tests {
+				t.Run(op.name+"/"+f.Name+"/"+tt.name, func(t *testing.T) {
+					t.Parallel()
+
+					b, err := json.Marshal(op.body(f.Name, tt.value))
+					if err != nil {
+						t.Fatal(err)
+					}
+					var got map[string]any
+					if err := json.Unmarshal(b, &got); err != nil {
+						t.Fatal(err)
+					}
+
+					v, ok := got[key]
+					if ok != tt.present {
+						t.Fatalf("expected %q present=%t, got %s", key, tt.present, b)
+					}
+					if ok && v != tt.want {
+						t.Errorf("expected %q to be %v, got %v", key, tt.want, v)
+					}
+					if len(got) > 1 || (len(got) == 1 && !ok) {
+						t.Errorf("expected only %q in the body, got %s", key, b)
+					}
+				})
+			}
+		}
 	}
 }
