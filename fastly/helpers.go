@@ -2,6 +2,7 @@ package fastly
 
 import (
 	"encoding/json"
+	"fmt"
 	"io"
 	"net/url"
 )
@@ -81,6 +82,17 @@ func (n Nullable[T]) MarshalJSON() ([]byte, error) {
 		return []byte("null"), nil
 	}
 	return json.Marshal(*n.value)
+}
+
+// EncodeValues implements github.com/google/go-querystring/query#Encoder
+// interface. A null value cannot be form-encoded, because the API does not
+// interpret an empty form value as null, so it returns an error.
+func (n Nullable[T]) EncodeValues(key string, v *url.Values) error {
+	if n.value == nil {
+		return fmt.Errorf("%s: null cannot be form-encoded", key)
+	}
+	v.Set(key, fmt.Sprint(*n.value))
+	return nil
 }
 
 // ToSafeURL produces a safe (no path traversal, no unsafe characters) URL

@@ -5,6 +5,8 @@ import (
 	"errors"
 	"strings"
 	"testing"
+
+	"github.com/google/go-querystring/query"
 )
 
 func TestToValue(t *testing.T) {
@@ -466,6 +468,50 @@ func TestToNullable(t *testing.T) {
 			}
 			if string(got) != tt.want {
 				t.Errorf("expected %s, got %s", tt.want, string(got))
+			}
+		})
+	}
+}
+
+func TestNullableEncodeValues(t *testing.T) {
+	t.Parallel()
+
+	type input struct {
+		Field *Nullable[bool] `url:"field,omitempty"`
+	}
+
+	tests := []struct {
+		name    string
+		input   input
+		want    string
+		present bool
+		wantErr bool
+	}{
+		{name: "nil pointer is omitted", input: input{}, want: "", present: false},
+		{name: "null returns an error", input: input{Field: NullValue[bool]()}, wantErr: true},
+		{name: "true encodes as true", input: input{Field: NewNullable(true)}, want: "true", present: true},
+		{name: "false encodes as false", input: input{Field: NewNullable(false)}, want: "false", present: true},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+
+			v, err := query.Values(tt.input)
+			if tt.wantErr {
+				if err == nil {
+					t.Fatalf("expected error, got %q", v.Encode())
+				}
+				return
+			}
+			if err != nil {
+				t.Fatalf("unexpected error: %v", err)
+			}
+			if _, ok := v["field"]; ok != tt.present {
+				t.Fatalf("expected present=%t, got %t (%q)", tt.present, ok, v.Encode())
+			}
+			if got := v.Get("field"); got != tt.want {
+				t.Errorf("expected %q, got %q", tt.want, got)
 			}
 		})
 	}

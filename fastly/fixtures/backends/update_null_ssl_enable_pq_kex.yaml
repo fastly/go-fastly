@@ -1,0 +1,55 @@
+---
+version: 1
+interactions:
+- request:
+    body: '{"share_key":null,"ssl_enable_pq_kex":null}'
+    form: {}
+    headers:
+      Accept:
+      - application/json
+      Content-Type:
+      - application/json
+      User-Agent:
+      - FastlyGo/19.4.0 (+github.com/fastly/go-fastly; go1.27.1)
+    url: https://api.fastly.com/service/kKJb5bOFI47uHeBVluGfX1/version/231/backend/new-test-backend
+    method: PUT
+  response:
+    body: '{"comment":"","tcp_keepalive_probes":null,"name":"new-test-backend","iam_product":"aws-s3","max_conn":200,"use_ssl":false,"address":"integ-test.go-fastly.com","ssl_sni_hostname":"ssl-hostname-updated.com","ipv4":null,"min_tls_version":null,"iam_role":"tester","iam_idp":null,"ssl_ciphers":"HIGH","deleted_at":null,"prefer_ipv6":true,"ssl_check_cert":false,"updated_at":"2026-12-03T21:44:44Z","tcp_keepalive_time":null,"client_cert":null,"iam_external_id":"aws-external-id","ssl_hostname":null,"ssl_enable_pq_kex":null,"tcp_keepalive_enable":null,"ssl_ca_cert":null,"version":231,"max_lifetime":120000,"error_threshold":0,"shield":null,"between_bytes_timeout":10000,"ssl_client_cert":null,"max_use":200,"weight":100,"port":0,"ssl_cert_hostname":null,"healthcheck":null,"max_tls_version":null,"connect_timeout":1500,"keepalive_time":null,"ssl_client_key":null,"first_byte_timeout":15000,"hostname":"integ-test.go-fastly.com","iam_region":"us-east-1","share_key":null,"created_at":"2026-12-03T21:44:40Z","iam_vendor":"aws","ipv6":null,"service_id":"kKJb5bOFI47uHeBVluGfX1","request_condition":"","auto_loadbalance":false,"override_host":null,"tcp_keepalive_interval":null}'
+    headers:
+      Accept-Ranges:
+      - bytes
+      Cache-Control:
+      - no-store
+      Content-Type:
+      - application/json
+      Date:
+      - Thu, 03 Dec 2026 21:44:45 GMT
+      Fastly-Ratelimit-Remaining:
+      - "9987"
+      Fastly-Ratelimit-Reset:
+      - "1796335200"
+      Pragma:
+      - no-cache
+      Server:
+      - fastly istio-envoy
+      Status:
+      - 200 OK
+      Strict-Transport-Security:
+      - max-age=31536000
+      Vary:
+      - Accept-Encoding
+      Via:
+      - 1.1 varnish, 1.1 varnish
+      X-Cache:
+      - MISS, MISS
+      X-Cache-Hits:
+      - 0, 0
+      X-Envoy-Upstream-Service-Time:
+      - "319"
+      X-Served-By:
+      - cache-chi-kigq8000107-CHI, cache-ewr-kewr1740062-EWR
+      X-Timer:
+      - S1796334285.037859,VS0,VE347
+    status: 200 OK
+    code: 200
+    duration: ""

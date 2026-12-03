@@ -10,6 +10,9 @@
 
 ### Bug fixes:
 
+- fix(backend): send `UpdateBackend` as form data so an empty string clears fields such as `share_key`; resetting `ssl_enable_pq_kex` to null uses JSON, where empty strings are sent as `null` ([#923](https://github.com/fastly/go-fastly/pull/923))
+- fix(backend): send `CreateBackend` as JSON when `ssl_enable_pq_kex` is set, so `false` is stored as `false` instead of null ([#923](https://github.com/fastly/go-fastly/pull/923))
+
 ### Dependencies:
 
 ## [v19.4.0](https://github.com/fastly/go-fastly/releases/tag/v19.4.0) (2026-12-03)
