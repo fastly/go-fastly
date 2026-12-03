@@ -331,6 +331,12 @@ func TestClient_Backends_CDN(t *testing.T) {
 	if b.Shield != nil {
 		t.Errorf("bad shield: %q", *b.Shield)
 	}
+	if b.HealthCheck != nil {
+		t.Errorf("bad healthcheck: %q", *b.HealthCheck)
+	}
+	if b.RequestCondition == nil || *b.RequestCondition != "" {
+		t.Errorf("bad request_condition: %v", b.RequestCondition) // the API defaults request_condition to ""
+	}
 
 	// List
 	var bs []*Backend
