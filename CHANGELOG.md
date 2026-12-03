@@ -11,6 +11,7 @@
 ### Enhancements:
 
 - feat(backend): add support for the nullable `ssl_enable_pq_kex` attribute ([#921](https://github.com/fastly/go-fastly/pull/921))
+- feat(helpers): add `ToNullable` helper to convert a pointer to a `Nullable`([#921](https://github.com/fastly/go-fastly/pull/921))
 
 ### Bug fixes:
 
