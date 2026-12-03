@@ -7,12 +7,12 @@ interactions:
     headers:
       User-Agent:
       - FastlyGo/19.3.1 (+github.com/fastly/go-fastly; go1.27.1)
-    url: https://api.fastly.com/service/kKJb5bOFI47uHeBVluGfX1/version/224/backend/test-backend
+    url: https://api.fastly.com/service/kKJb5bOFI47uHeBVluGfX1/version/225/backend/test-backend
     method: DELETE
   response:
     body: '{"msg":"Record not found","detail":"Couldn''t find Backend ''{ deleted
       =\u003e 0000-00-00 00:00:00, name =\u003e test-backend, service =\u003e kKJb5bOFI47uHeBVluGfX1,
-      version =\u003e 224 }''"}'
+      version =\u003e 225 }''"}'
     headers:
       Accept-Ranges:
       - bytes
@@ -21,9 +21,9 @@ interactions:
       Content-Type:
       - application/json
       Date:
-      - Thu, 03 Dec 2026 15:14:52 GMT
+      - Thu, 03 Dec 2026 15:34:00 GMT
       Fastly-Ratelimit-Remaining:
-      - "9946"
+      - "9932"
       Fastly-Ratelimit-Reset:
       - "1796313600"
       Pragma:
@@ -43,11 +43,11 @@ interactions:
       X-Cache-Hits:
       - 0, 0
       X-Envoy-Upstream-Service-Time:
-      - "68"
+      - "121"
       X-Served-By:
-      - cache-chi-kigq8000099-CHI, cache-ewr-kewr1740061-EWR
+      - cache-chi-klot8100105-CHI, cache-ewr-kewr1740065-EWR
       X-Timer:
-      - S1796310892.135601,VS0,VE97
+      - S1796312041.716313,VS0,VE151
     status: 404 Not Found
     code: 404
     duration: ""
@@ -57,12 +57,12 @@ interactions:
     headers:
       User-Agent:
       - FastlyGo/19.3.1 (+github.com/fastly/go-fastly; go1.27.1)
-    url: https://api.fastly.com/service/kKJb5bOFI47uHeBVluGfX1/version/224/backend/new-test-backend
+    url: https://api.fastly.com/service/kKJb5bOFI47uHeBVluGfX1/version/225/backend/new-test-backend
     method: DELETE
   response:
     body: '{"msg":"Record not found","detail":"Couldn''t find Backend ''{ deleted
       =\u003e 0000-00-00 00:00:00, name =\u003e new-test-backend, service =\u003e
-      kKJb5bOFI47uHeBVluGfX1, version =\u003e 224 }''"}'
+      kKJb5bOFI47uHeBVluGfX1, version =\u003e 225 }''"}'
     headers:
       Accept-Ranges:
       - bytes
@@ -71,9 +71,9 @@ interactions:
       Content-Type:
       - application/json
       Date:
-      - Thu, 03 Dec 2026 15:14:52 GMT
+      - Thu, 03 Dec 2026 15:34:01 GMT
       Fastly-Ratelimit-Remaining:
-      - "9945"
+      - "9931"
       Fastly-Ratelimit-Reset:
       - "1796313600"
       Pragma:
@@ -93,11 +93,11 @@ interactions:
       X-Cache-Hits:
       - 0, 0
       X-Envoy-Upstream-Service-Time:
-      - "76"
+      - "84"
       X-Served-By:
-      - cache-chi-klot8100046-CHI, cache-ewr-kewr1740061-EWR
+      - cache-chi-kigq8000109-CHI, cache-ewr-kewr1740065-EWR
       X-Timer:
-      - S1796310892.275017,VS0,VE107
+      - S1796312041.906751,VS0,VE115
     status: 404 Not Found
     code: 404
     duration: ""
