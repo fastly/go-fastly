@@ -6,13 +6,13 @@ interactions:
     form: {}
     headers:
       User-Agent:
-      - FastlyGo/12.1.0 (+github.com/fastly/go-fastly; go1.26.2)
-    url: https://api.fastly.com/service/XsjdElScZGjmfCcTwsYRC1/version/62/backend/test-backend-compute
+      - FastlyGo/19.3.1 (+github.com/fastly/go-fastly; go1.27.1)
+    url: https://api.fastly.com/service/XsjdElScZGjmfCcTwsYRC1/version/126/backend/test-backend-compute
     method: DELETE
   response:
     body: '{"msg":"Record not found","detail":"Couldn''t find Backend ''{ deleted
       =\u003e 0000-00-00 00:00:00, name =\u003e test-backend-compute, service =\u003e
-      XsjdElScZGjmfCcTwsYRC1, version =\u003e 62 }''"}'
+      XsjdElScZGjmfCcTwsYRC1, version =\u003e 126 }''"}'
     headers:
       Accept-Ranges:
       - bytes
@@ -21,15 +21,15 @@ interactions:
       Content-Type:
       - application/json
       Date:
-      - Wed, 06 May 2026 18:11:13 GMT
+      - Thu, 03 Dec 2026 15:14:51 GMT
       Fastly-Ratelimit-Remaining:
-      - "9987"
+      - "9948"
       Fastly-Ratelimit-Reset:
-      - "1778094000"
+      - "1796313600"
       Pragma:
       - no-cache
       Server:
-      - fastly
+      - fastly istio-envoy
       Status:
       - 404 Not Found
       Strict-Transport-Security:
@@ -42,10 +42,12 @@ interactions:
       - MISS, MISS
       X-Cache-Hits:
       - 0, 0
+      X-Envoy-Upstream-Service-Time:
+      - "78"
       X-Served-By:
-      - cache-chi-klot8100098-CHI, cache-ewr-kewr1740088-EWR
+      - cache-chi-kigq8000099-CHI, cache-ewr-kewr1740061-EWR
       X-Timer:
-      - S1778091074.650555,VS0,VE190
+      - S1796310892.768479,VS0,VE108
     status: 404 Not Found
     code: 404
     duration: ""
@@ -54,13 +56,13 @@ interactions:
     form: {}
     headers:
       User-Agent:
-      - FastlyGo/12.1.0 (+github.com/fastly/go-fastly; go1.26.2)
-    url: https://api.fastly.com/service/XsjdElScZGjmfCcTwsYRC1/version/62/backend/new-test-backend-compute
+      - FastlyGo/19.3.1 (+github.com/fastly/go-fastly; go1.27.1)
+    url: https://api.fastly.com/service/XsjdElScZGjmfCcTwsYRC1/version/126/backend/new-test-backend-compute
     method: DELETE
   response:
     body: '{"msg":"Record not found","detail":"Couldn''t find Backend ''{ deleted
       =\u003e 0000-00-00 00:00:00, name =\u003e new-test-backend-compute, service
-      =\u003e XsjdElScZGjmfCcTwsYRC1, version =\u003e 62 }''"}'
+      =\u003e XsjdElScZGjmfCcTwsYRC1, version =\u003e 126 }''"}'
     headers:
       Accept-Ranges:
       - bytes
@@ -69,15 +71,15 @@ interactions:
       Content-Type:
       - application/json
       Date:
-      - Wed, 06 May 2026 18:11:14 GMT
+      - Thu, 03 Dec 2026 15:14:52 GMT
       Fastly-Ratelimit-Remaining:
-      - "9985"
+      - "9947"
       Fastly-Ratelimit-Reset:
-      - "1778094000"
+      - "1796313600"
       Pragma:
       - no-cache
       Server:
-      - fastly
+      - fastly istio-envoy
       Status:
       - 404 Not Found
       Strict-Transport-Security:
@@ -90,10 +92,12 @@ interactions:
       - MISS, MISS
       X-Cache-Hits:
       - 0, 0
+      X-Envoy-Upstream-Service-Time:
+      - "70"
       X-Served-By:
-      - cache-chi-kigq8000108-CHI, cache-ewr-kewr1740088-EWR
+      - cache-chi-klot8100174-CHI, cache-ewr-kewr1740061-EWR
       X-Timer:
-      - S1778091074.002443,VS0,VE150
+      - S1796310892.986841,VS0,VE102
     status: 404 Not Found
     code: 404
     duration: ""

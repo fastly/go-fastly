@@ -2,47 +2,19 @@
 version: 1
 interactions:
 - request:
-    body: iam_external_id=aws-external-id&iam_product=aws-s3&iam_region=us-east-1&iam_role=tester&iam_vendor=aws&max_lifetime=120000&max_use=200&name=new-test-backend&override_host=www.example.com&port=1234&prefer_ipv6=1&share_key=sharedkey&ssl_check_cert=0&ssl_ciphers=HIGH&ssl_sni_hostname=ssl-hostname-updated.com
-    form:
-      iam_external_id:
-      - aws-external-id
-      iam_product:
-      - aws-s3
-      iam_region:
-      - us-east-1
-      iam_role:
-      - tester
-      iam_vendor:
-      - aws
-      max_lifetime:
-      - "120000"
-      max_use:
-      - "200"
-      name:
-      - new-test-backend
-      override_host:
-      - www.example.com
-      port:
-      - "1234"
-      prefer_ipv6:
-      - "1"
-      share_key:
-      - sharedkey
-      ssl_check_cert:
-      - "0"
-      ssl_ciphers:
-      - HIGH
-      ssl_sni_hostname:
-      - ssl-hostname-updated.com
+    body: '{"iam_external_id":"aws-external-id","iam_product":"aws-s3","iam_region":"us-east-1","iam_role":"tester","iam_vendor":"aws","max_use":200,"max_lifetime":120000,"name":"new-test-backend","override_host":"www.example.com","port":1234,"prefer_ipv6":"1","share_key":"sharedkey","ssl_check_cert":"0","ssl_ciphers":"HIGH","ssl_enable_pq_kex":true,"ssl_sni_hostname":"ssl-hostname-updated.com"}'
+    form: {}
     headers:
+      Accept:
+      - application/json
       Content-Type:
-      - application/x-www-form-urlencoded
+      - application/json
       User-Agent:
-      - FastlyGo/19.0.0 (+github.com/fastly/go-fastly; go1.26.10)
-    url: https://api.fastly.com/service/kKJb5bOFI47uHeBVluGfX1/version/213/backend/test-backend
+      - FastlyGo/19.3.1 (+github.com/fastly/go-fastly; go1.27.1)
+    url: https://api.fastly.com/service/kKJb5bOFI47uHeBVluGfX1/version/224/backend/test-backend
     method: PUT
   response:
-    body: '{"max_lifetime":120000,"tcp_keepalive_interval":null,"ssl_hostname":null,"shield":null,"deleted_at":null,"iam_external_id":"aws-external-id","use_ssl":false,"max_tls_version":null,"tcp_keepalive_enable":null,"service_id":"kKJb5bOFI47uHeBVluGfX1","ssl_ciphers":"HIGH","created_at":"2026-11-05T20:36:01Z","hostname":"integ-test.go-fastly.com","max_use":200,"address":"integ-test.go-fastly.com","iam_region":"us-east-1","ssl_client_key":null,"request_condition":"","prefer_ipv6":true,"auto_loadbalance":false,"max_conn":200,"updated_at":"2026-11-05T20:36:01Z","client_cert":null,"override_host":"www.example.com","name":"new-test-backend","ssl_sni_hostname":"ssl-hostname-updated.com","between_bytes_timeout":10000,"ipv4":null,"tcp_keepalive_probes":null,"ipv6":null,"keepalive_time":null,"comment":"","iam_idp":null,"error_threshold":0,"healthcheck":null,"port":1234,"share_key":"sharedkey","iam_product":"aws-s3","connect_timeout":1500,"tcp_keepalive_time":null,"iam_role":"tester","weight":100,"ssl_check_cert":false,"min_tls_version":null,"version":213,"iam_vendor":"aws","ssl_cert_hostname":null,"ssl_ca_cert":null,"ssl_client_cert":null,"first_byte_timeout":15000}'
+    body: '{"tcp_keepalive_time":null,"first_byte_timeout":15000,"weight":100,"max_conn":200,"ssl_client_cert":null,"min_tls_version":null,"error_threshold":0,"share_key":"sharedkey","service_id":"kKJb5bOFI47uHeBVluGfX1","ssl_hostname":null,"connect_timeout":1500,"ipv6":null,"updated_at":"2026-12-03T15:14:48Z","max_lifetime":120000,"auto_loadbalance":false,"tcp_keepalive_enable":null,"iam_idp":null,"iam_role":"tester","created_at":"2026-12-03T15:14:48Z","port":1234,"max_use":200,"max_tls_version":null,"name":"new-test-backend","ssl_client_key":null,"iam_product":"aws-s3","ssl_check_cert":false,"address":"integ-test.go-fastly.com","shield":null,"keepalive_time":null,"hostname":"integ-test.go-fastly.com","ipv4":null,"between_bytes_timeout":10000,"client_cert":null,"ssl_sni_hostname":"ssl-hostname-updated.com","tcp_keepalive_interval":null,"iam_region":"us-east-1","iam_external_id":"aws-external-id","comment":"","use_ssl":false,"prefer_ipv6":true,"ssl_cert_hostname":null,"tcp_keepalive_probes":null,"request_condition":"","deleted_at":null,"iam_vendor":"aws","ssl_enable_pq_kex":true,"version":224,"override_host":"www.example.com","healthcheck":null,"ssl_ciphers":"HIGH","ssl_ca_cert":null}'
     headers:
       Accept-Ranges:
       - bytes
@@ -51,11 +23,11 @@ interactions:
       Content-Type:
       - application/json
       Date:
-      - Thu, 05 Nov 2026 20:36:02 GMT
+      - Thu, 03 Dec 2026 15:14:49 GMT
       Fastly-Ratelimit-Remaining:
-      - "9997"
+      - "9955"
       Fastly-Ratelimit-Reset:
-      - "1793912400"
+      - "1796313600"
       Pragma:
       - no-cache
       Server:
@@ -73,11 +45,11 @@ interactions:
       X-Cache-Hits:
       - 0, 0
       X-Envoy-Upstream-Service-Time:
-      - "305"
+      - "333"
       X-Served-By:
-      - cache-chi-klot8100100-CHI, cache-nyc-kteb1890097-NYC
+      - cache-chi-kigq8000099-CHI, cache-ewr-kewr1740061-EWR
       X-Timer:
-      - S1793910962.262036,VS0,VE335
+      - S1796310889.936718,VS0,VE364
     status: 200 OK
     code: 200
     duration: ""

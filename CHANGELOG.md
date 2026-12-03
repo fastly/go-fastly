@@ -10,6 +10,8 @@
 
 ### Enhancements:
 
+- feat(backend): add support for the nullable `ssl_enable_pq_kex` attribute; `UpdateBackend` now sends a JSON request body ([#XXX](https://github.com/fastly/go-fastly/pull/XXX))
+
 ### Bug fixes:
 
 ### Dependencies:
