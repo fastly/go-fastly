@@ -328,7 +328,7 @@ type UpdateBackendInput struct {
 	// RequestCondition is the name of a Condition, which if satisfied, will select this backend during a request.
 	RequestCondition *string `json:"request_condition,omitempty"`
 	// ShareKey is a value that when shared across backends will enable those backends to share the same health check.
-	ShareKey *string `json:"share_key,omitempty"`
+	ShareKey *string `json:"share_key"`
 	// SSLCACert is a CA certificate attached to origin.
 	SSLCACert *string `json:"ssl_ca_cert,omitempty"`
 	// SSLCertHostname is an overrides ssl_hostname, but only for cert verification.
