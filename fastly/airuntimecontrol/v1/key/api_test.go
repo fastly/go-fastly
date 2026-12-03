@@ -7,7 +7,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/fastly/go-fastly/v18/fastly"
+	"github.com/fastly/go-fastly/v19/fastly"
 )
 
 // arcSecretFields are the response fields that carry live secrets or PII and must never
@@ -50,6 +50,30 @@ func TestClient_Keys(t *testing.T) {
 		fastly.Record(t, "delete", func(c *fastly.Client) {
 			_ = Delete(ctx, c, &DeleteInput{
 				KeyID: new(keyID),
+			})
+		})
+	}()
+
+	// Create a virtual key without a model.
+	var createdWithoutModel *VirtualKeyWithToken
+	fastly.RecordRedacted(t, "create_without_model", arcSecretFields, func(c *fastly.Client) {
+		createdWithoutModel, err = Create(ctx, c, &CreateInput{
+			Name:     new("go-fastly-test-key-without-model"),
+			Provider: new("Anthropic"),
+		})
+	})
+	require.NoError(t, err)
+	require.NotNil(t, createdWithoutModel)
+	require.NotEmpty(t, createdWithoutModel.ID)
+	require.NotEmpty(t, createdWithoutModel.AccessToken)
+	require.Empty(t, createdWithoutModel.Model)
+
+	keyWithoutModelID := createdWithoutModel.ID
+
+	defer func() {
+		fastly.Record(t, "delete_without_model", func(c *fastly.Client) {
+			_ = Delete(ctx, c, &DeleteInput{
+				KeyID: new(keyWithoutModelID),
 			})
 		})
 	}()
@@ -168,12 +192,6 @@ func TestClient_Create_validation(t *testing.T) {
 		Provider: new("Anthropic"),
 	})
 	require.ErrorIs(t, err, fastly.ErrMissingName)
-
-	_, err = Create(ctx, fastly.TestClient, &CreateInput{
-		Name:     new("my-key"),
-		Provider: new("Anthropic"),
-	})
-	require.ErrorIs(t, err, fastly.ErrMissingModel)
 
 	_, err = Create(ctx, fastly.TestClient, &CreateInput{
 		Name:  new("my-key"),

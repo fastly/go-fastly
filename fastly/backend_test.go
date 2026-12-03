@@ -30,6 +30,7 @@ func TestClient_Backends_Compute(t *testing.T) {
 			SSLCheckCert:   new(Compatibool(false)),
 			SSLCiphers:     new("DHE-RSA-AES256-SHA:DHE-RSA-CAMELLIA256-SHA:AES256-GCM-SHA384"),
 			SSLSNIHostname: new("ssl-hostname.com"),
+			SSLEnablePQKEX: new(true),
 		})
 	})
 	if err != nil {
@@ -82,6 +83,11 @@ func TestClient_Backends_Compute(t *testing.T) {
 	}
 	if *b.SSLSNIHostname != "ssl-hostname.com" {
 		t.Errorf("bad ssl_sni_hostname: %q", *b.SSLSNIHostname)
+	}
+	if b.SSLEnablePQKEX == nil {
+		t.Errorf("bad ssl_enable_pq_kex: nil")
+	} else if !*b.SSLEnablePQKEX {
+		t.Errorf("bad ssl_enable_pq_kex: %t", *b.SSLEnablePQKEX) // API defaults to false and we want to allow setting to true
 	}
 
 	// List
@@ -144,6 +150,7 @@ func TestClient_Backends_Compute(t *testing.T) {
 			SSLCiphers:     new("HIGH"),
 			SSLCheckCert:   new(Compatibool(false)),
 			SSLSNIHostname: new("ssl-hostname-updated.com"),
+			SSLEnablePQKEX: NewNullable(false),
 		})
 	})
 	if err != nil {
@@ -176,6 +183,11 @@ func TestClient_Backends_Compute(t *testing.T) {
 	if *ub.SSLSNIHostname != "ssl-hostname-updated.com" {
 		t.Errorf("bad ssl_sni_hostname: %q", *ub.SSLSNIHostname)
 	}
+	if ub.SSLEnablePQKEX == nil {
+		t.Errorf("bad ssl_enable_pq_kex: nil")
+	} else if *ub.SSLEnablePQKEX {
+		t.Errorf("bad ssl_enable_pq_kex: %t", *ub.SSLEnablePQKEX) // set to true on create, so this verifies the update to false
+	}
 
 	// NOTE: The following test validates empty values are NOT sent.
 	Record(t, "backends/compute/update_ignore_empty_values", func(c *Client) {
@@ -207,6 +219,7 @@ func TestClient_Backends_Compute(t *testing.T) {
 			Name:           "new-test-backend-compute",
 			OverrideHost:   new(""),
 			Port:           new(0),
+			SSLEnablePQKEX: NullValue[bool](),
 		})
 	})
 	if err != nil {
@@ -217,6 +230,9 @@ func TestClient_Backends_Compute(t *testing.T) {
 	}
 	if *ub.Port != 0 {
 		t.Errorf("bad port: %d", *ub.Port)
+	}
+	if ub.SSLEnablePQKEX != nil {
+		t.Errorf("bad ssl_enable_pq_kex: %t", *ub.SSLEnablePQKEX)
 	}
 
 	// Delete
@@ -232,7 +248,7 @@ func TestClient_Backends_Compute(t *testing.T) {
 	}
 }
 
-func TestClient_Backends(t *testing.T) {
+func TestClient_Backends_CDN(t *testing.T) {
 	t.Parallel()
 
 	var err error
@@ -256,6 +272,7 @@ func TestClient_Backends(t *testing.T) {
 			SSLCheckCert:   new(Compatibool(false)),
 			SSLCiphers:     new("DHE-RSA-AES256-SHA:DHE-RSA-CAMELLIA256-SHA:AES256-GCM-SHA384"),
 			SSLSNIHostname: new("ssl-hostname.com"),
+			SSLEnablePQKEX: new(true),
 		})
 	})
 	if err != nil {
@@ -308,6 +325,11 @@ func TestClient_Backends(t *testing.T) {
 	}
 	if *b.SSLSNIHostname != "ssl-hostname.com" {
 		t.Errorf("bad ssl_sni_hostname: %q", *b.SSLSNIHostname)
+	}
+	if b.SSLEnablePQKEX == nil {
+		t.Errorf("bad ssl_enable_pq_kex: nil")
+	} else if !*b.SSLEnablePQKEX {
+		t.Errorf("bad ssl_enable_pq_kex: %t", *b.SSLEnablePQKEX) // API defaults to false and we want to allow setting to true
 	}
 
 	// List
@@ -370,6 +392,12 @@ func TestClient_Backends(t *testing.T) {
 			SSLCiphers:     new("HIGH"),
 			SSLCheckCert:   new(Compatibool(false)),
 			SSLSNIHostname: new("ssl-hostname-updated.com"),
+			SSLEnablePQKEX: NewNullable(false),
+			IAMExternalID:  new("aws-external-id"),
+			IAMProduct:     new("aws-s3"),
+			IAMRegion:      new("us-east-1"),
+			IAMRole:        new("tester"),
+			IAMVendor:      new("aws"),
 		})
 	})
 	if err != nil {
@@ -402,6 +430,36 @@ func TestClient_Backends(t *testing.T) {
 	if *ub.SSLSNIHostname != "ssl-hostname-updated.com" {
 		t.Errorf("bad ssl_sni_hostname: %q", *ub.SSLSNIHostname)
 	}
+	if ub.SSLEnablePQKEX == nil {
+		t.Errorf("bad ssl_enable_pq_kex: nil")
+	} else if *ub.SSLEnablePQKEX {
+		t.Errorf("bad ssl_enable_pq_kex: %t", *ub.SSLEnablePQKEX) // set to true on create, so this verifies the update to false
+	}
+	if ub.IAMExternalID == nil {
+		t.Errorf("bad iam_external_id: nil")
+	} else if *ub.IAMExternalID != "aws-external-id" {
+		t.Errorf("bad iam_external_id: %q", *ub.IAMExternalID)
+	}
+	if ub.IAMProduct == nil {
+		t.Errorf("bad iam_product: nil")
+	} else if *ub.IAMProduct != "aws-s3" {
+		t.Errorf("bad iam_product: %q", *ub.IAMProduct)
+	}
+	if ub.IAMRegion == nil {
+		t.Errorf("bad iam_region: nil")
+	} else if *ub.IAMRegion != "us-east-1" {
+		t.Errorf("bad iam_region: %q", *ub.IAMRegion)
+	}
+	if ub.IAMRole == nil {
+		t.Errorf("bad iam_role: nil")
+	} else if *ub.IAMRole != "tester" {
+		t.Errorf("bad iam_role: %q", *ub.IAMRole)
+	}
+	if ub.IAMVendor == nil {
+		t.Errorf("bad iam_vendor: nil")
+	} else if *ub.IAMVendor != "aws" {
+		t.Errorf("bad iam_vendor: %q", *ub.IAMVendor)
+	}
 
 	// NOTE: The following test validates empty values are NOT sent.
 	Record(t, "backends/update_ignore_empty_values", func(c *Client) {
@@ -433,6 +491,7 @@ func TestClient_Backends(t *testing.T) {
 			Name:           "new-test-backend",
 			OverrideHost:   new(""),
 			Port:           new(0),
+			SSLEnablePQKEX: NullValue[bool](),
 		})
 	})
 	if err != nil {
@@ -443,6 +502,9 @@ func TestClient_Backends(t *testing.T) {
 	}
 	if *ub.Port != 0 {
 		t.Errorf("bad port: %d", *ub.Port)
+	}
+	if ub.SSLEnablePQKEX != nil {
+		t.Errorf("bad ssl_enable_pq_kex: %t", *ub.SSLEnablePQKEX)
 	}
 
 	// Delete

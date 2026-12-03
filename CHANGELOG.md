@@ -2,6 +2,8 @@
 
 ## [UNRELEASED]
 
+### Dependencies
+
 ## BREAKING:
 
 ### Enhancements:
@@ -10,10 +12,67 @@
 
 - fix(FileLengthReader): report remaining upload bytes after file offsets and partial reads ([#895](https://github.com/fastly/go-fastly/pull/895)).
 
+### Dependencies:
+
+## [v19.4.0](https://github.com/fastly/go-fastly/releases/tag/v19.4.0) (2026-12-03)
+
+### Dependencies
+
+- build(deps): `golang.org/x/crypto` from 0.58.0 to 0.59.0 ([#919](https://github.com/fastly/go-fastly/pull/919))
+
+### Enhancements:
+
+- feat(backend): add support for the nullable `ssl_enable_pq_kex` attribute ([#921](https://github.com/fastly/go-fastly/pull/921))
+- feat(helpers): add `ToNullable` helper to convert a pointer to a `Nullable` ([#921](https://github.com/fastly/go-fastly/pull/921))
+
+## [v19.3.1](https://github.com/fastly/go-fastly/releases/tag/v19.3.1) (2026-11-17)
+
+### Bug fixes:
+
+- fix(airuntimecontrol): updated the `model` field to be optional when creating a virtual key ([#889](https://github.com/fastly/go-fastly/pull/889))
+
+## [v19.3.0](https://github.com/fastly/go-fastly/releases/tag/v19.3.0) (2026-11-16)
+
+### Enhancements:
+
+- feat(botmanagement/policy): add `UpdateCategoryBots` to set the action for every bot in a category ([#913](https://github.com/fastly/go-fastly/pull/913))
+- feat(logging): Add support for the Fastly Object Storage (FOS) logging endpoint. ([#914](https://github.com/fastly/go-fastly/pull/914))
+
+## [v19.2.0](https://github.com/fastly/go-fastly/releases/tag/v19.2.0) (2026-11-10)
+
+### Enhancements:
+
+- feat(products): Add support for account-level products. ([#911](https://github.com/fastly/go-fastly/pull/911))
+
+## [v19.1.0](https://github.com/fastly/go-fastly/releases/tag/v19.1.0) (2026-11-06)
+
+### Enhancements:
+
+- feat(backends): Add support for IAM attributes ([#904](https://github.com/fastly/go-fastly/pull/904))
+- feat(tests): Make tests pass under tinygo. ([#907](https://github.com/fastly/go-fastly/pull/907))
+
+## [v19.0.0](https://github.com/fastly/go-fastly/releases/tag/v19.0.0) (2026-11-04)
+
+## BREAKING:
+
+- breaking(apisecurity/operations):  all tags can now be removed from an operation on update. The `UpdateInput.TagIDs` field type changed from `[]string` to `*[]string` so an empty list can be sent ([#898](https://github.com/fastly/go-fastly/pull/898))
+- breaking(airuntimecontrol): `usagemetrics.Export` now takes a new `*ExportInput` instead of `*ListInput`. `ExportInput` has the same fields as `ListInput` except `Limit`, which the export endpoint does not support ([#899](https://github.com/fastly/go-fastly/pull/899))
+- breaking(ngwaf): `virtualpatches.List` now automatically paginates and returns `[]VirtualPatch` instead of `*VirtualPatches`; `ListInput.Page` has been removed and `ListInput.Limit` now sets the maximum number of results returned ([#900](https://github.com/fastly/go-fastly/pull/900))
+
+### Bug fixes:
+
+- fix(ngwaf): `signals.List`, `thresholds.List` and the `alerts/*` `List` functions now request the maximum page size (1000) by default instead of the API default of 100, which silently truncated results ([#900](https://github.com/fastly/go-fastly/pull/900))
+
+## [v18.1.0](https://github.com/fastly/go-fastly/releases/tag/v18.1.0) (2026-10-26)
+
+### Enhancements:
+
+- feat(workspaces): add support for Automated Virtual Patching ([#896](https://github.com/fastly/go-fastly/pull/896))
+
+### Bug fixes:
+
 - fix(client): preserve rate-limit response headers on failed write requests ([#877](https://github.com/fastly/go-fastly/pull/877))
 - fix(airuntimecontrol): `usagemetrics.Export` no longer sends `ListInput.Limit`, which the export endpoint does not support ([#892](https://github.com/fastly/go-fastly/pull/892))
-
-### Dependencies:
 
 ## [v18.0.0](https://github.com/fastly/go-fastly/releases/tag/v18.0.0) (2026-10-20)
 
@@ -36,7 +95,7 @@
 
 ### Dependencies:
 
--chore(go.mod): upgrade go to 1.26.10 ([#890](https://github.com/fastly/go-fastly/pull/890))
+- chore(go.mod): upgrade go to 1.26.10 ([#890](https://github.com/fastly/go-fastly/pull/890))
 
 ## [v17.8.0](https://github.com/fastly/go-fastly/releases/tag/v17.8.0) (2026-10-07)
 

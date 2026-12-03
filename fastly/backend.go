@@ -20,6 +20,11 @@ type Backend struct {
 	FirstByteTimeout    *int       `mapstructure:"first_byte_timeout"`
 	HealthCheck         *string    `mapstructure:"healthcheck"`
 	Hostname            *string    `mapstructure:"hostname"`
+	IAMExternalID       *string    `mapstructure:"iam_external_id"`
+	IAMProduct          *string    `mapstructure:"iam_product"`
+	IAMRegion           *string    `mapstructure:"iam_region"`
+	IAMRole             *string    `mapstructure:"iam_role"`
+	IAMVendor           *string    `mapstructure:"iam_vendor"`
 	KeepAliveTime       *int       `mapstructure:"keepalive_time"`
 	MaxConn             *int       `mapstructure:"max_conn"`
 	MaxUse              *int       `mapstructure:"max_use"`
@@ -38,6 +43,7 @@ type Backend struct {
 	SSLCiphers          *string    `mapstructure:"ssl_ciphers"`
 	SSLClientCert       *string    `mapstructure:"ssl_client_cert"`
 	SSLClientKey        *string    `mapstructure:"ssl_client_key"`
+	SSLEnablePQKEX      *bool      `mapstructure:"ssl_enable_pq_kex"`
 	SSLSNIHostname      *string    `mapstructure:"ssl_sni_hostname"`
 	ServiceID           *string    `mapstructure:"service_id"`
 	ServiceVersion      *int       `mapstructure:"version"`
@@ -101,6 +107,16 @@ type CreateBackendInput struct {
 	FirstByteTimeout *int `url:"first_byte_timeout,omitempty"`
 	// HealthCheck is the name of the healthcheck to use with this backend.
 	HealthCheck *string `url:"healthcheck,omitempty"`
+	// IAMExternalID is the external ID used by the IAM provider.
+	IAMExternalID *string `url:"iam_external_id,omitempty"`
+	// IAMProduct is the product element used in the IAM signature.
+	IAMProduct *string `url:"iam_product,omitempty"`
+	// IAMRegion is the region used in the IAM signature and for endpoint selection.
+	IAMRegion *string `url:"iam_region,omitempty"`
+	// IAMRole is the fully-qualified role name provided by the IAM provider.
+	IAMRole *string `url:"iam_role,omitempty"`
+	// IAMVendor is the label which identifies the storage vendor.
+	IAMVendor *string `url:"iam_vendor,omitempty"`
 	// KeepAliveTime is how long in seconds to keep a persistent connection to the backend between requests.
 	KeepAliveTime *int `url:"keepalive_time,omitempty"`
 	// MaxConn is the maximum number of concurrent connections this backend will accept.
@@ -137,6 +153,8 @@ type CreateBackendInput struct {
 	SSLClientCert *string `url:"ssl_client_cert,omitempty"`
 	// SSLClientKey is a client key attached to origin.
 	SSLClientKey *string `url:"ssl_client_key,omitempty"`
+	// SSLEnablePQKEX enables post-quantum key exchange for TLS connections to this backend.
+	SSLEnablePQKEX *bool `url:"ssl_enable_pq_kex,omitempty"`
 	// SSLSNIHostname overrides ssl_hostname, but only for SNI in the handshake. Does not affect cert validation at all.
 	SSLSNIHostname *string `url:"ssl_sni_hostname,omitempty"`
 	// ServiceID is the ID of the service (required).
@@ -223,79 +241,93 @@ func (c *Client) GetBackend(ctx context.Context, i *GetBackendInput) (*Backend, 
 // UpdateBackendInput is used as input to the UpdateBackend function.
 type UpdateBackendInput struct {
 	// Address is a hostname, IPv4, or IPv6 address for the backend.
-	Address *string `url:"address,omitempty"`
+	Address *string `json:"address,omitempty" url:"address,omitempty"`
 	// AutoLoadbalance is whether or not this backend should be automatically load balanced.
-	AutoLoadbalance *Compatibool `url:"auto_loadbalance,omitempty"`
+	AutoLoadbalance *Compatibool `json:"auto_loadbalance,omitempty" url:"auto_loadbalance,omitempty"`
 	// BetweenBytesTimeout is the maximum duration in milliseconds that Fastly will wait while receiving no data on a download from a backend.
-	BetweenBytesTimeout *int `url:"between_bytes_timeout,omitempty"`
+	BetweenBytesTimeout *int `json:"between_bytes_timeout,omitempty" url:"between_bytes_timeout,omitempty"`
 	// Comment is a freeform descriptive note.
-	Comment *string `url:"comment,omitempty"`
+	Comment *string `json:"comment,omitempty" url:"comment,omitempty"`
 	// ConnectTimeout is the maximum duration in milliseconds to wait for a connection to this backend to be established.
-	ConnectTimeout *int `url:"connect_timeout,omitempty"`
+	ConnectTimeout *int `json:"connect_timeout,omitempty" url:"connect_timeout,omitempty"`
 	// ErrorThreshold is the number of errors to allow before the Backend is marked as down.
-	ErrorThreshold *int `url:"error_threshold,omitempty"`
+	ErrorThreshold *int `json:"error_threshold,omitempty" url:"error_threshold,omitempty"`
 	// FirstByteTimeout is how long to wait for the first bytes in milliseconds.
-	FirstByteTimeout *int `url:"first_byte_timeout,omitempty"`
+	FirstByteTimeout *int `json:"first_byte_timeout,omitempty" url:"first_byte_timeout,omitempty"`
 	// HealthCheck is the name of the healthcheck to use with this backend.
-	HealthCheck *string `url:"healthcheck,omitempty"`
+	HealthCheck *string `json:"healthcheck,omitempty" url:"healthcheck,omitempty"`
+	// IAMExternalID is the external ID used by the IAM provider.
+	IAMExternalID *string `json:"iam_external_id,omitempty" url:"iam_external_id,omitempty"`
+	// IAMProduct is the product element used in the IAM signature.
+	IAMProduct *string `json:"iam_product,omitempty" url:"iam_product,omitempty"`
+	// IAMRegion is the region used in the IAM signature and for endpoint selection.
+	IAMRegion *string `json:"iam_region,omitempty" url:"iam_region,omitempty"`
+	// IAMRole is the fully-qualified role name provided by the IAM provider.
+	IAMRole *string `json:"iam_role,omitempty" url:"iam_role,omitempty"`
+	// IAMVendor is the label which identifies the storage vendor.
+	IAMVendor *string `json:"iam_vendor,omitempty" url:"iam_vendor,omitempty"`
 	// KeepAliveTime is how long in seconds to keep a persistent connection to the backend between requests.
-	KeepAliveTime *int `url:"keepalive_time,omitempty"`
+	KeepAliveTime *int `json:"keepalive_time,omitempty" url:"keepalive_time,omitempty"`
 	// MaxConn is the maximum number of concurrent connections this backend will accept.
-	MaxConn *int `url:"max_conn,omitempty"`
+	MaxConn *int `json:"max_conn,omitempty" url:"max_conn,omitempty"`
 	// MaxUse is the maximum number of times an HTTP keepalive connection can be used. `0` is unlimited.
-	MaxUse *int `url:"max_use,omitempty"`
+	MaxUse *int `json:"max_use,omitempty" url:"max_use,omitempty"`
 	// MaxLifetime is the upper bound in milliseconds for how long an HTTP keepalive connection can be open before it is no longer used. `0` is unlimited.
-	MaxLifetime *int `url:"max_lifetime,omitempty"`
+	MaxLifetime *int `json:"max_lifetime,omitempty" url:"max_lifetime,omitempty"`
 	// MaxTLSVersion is the maximum allowed TLS version on SSL connections to this backend.
-	MaxTLSVersion *string `url:"max_tls_version,omitempty"`
+	MaxTLSVersion *string `json:"max_tls_version,omitempty" url:"max_tls_version,omitempty"`
 	// MinTLSVersion is the minimum allowed TLS version on SSL connections to this backend.
-	MinTLSVersion *string `url:"min_tls_version,omitempty"`
+	MinTLSVersion *string `json:"min_tls_version,omitempty" url:"min_tls_version,omitempty"`
 	// Name is the name of the backend to update (required).
-	Name string `url:"-"`
+	Name string `json:"-" url:"-"`
 	// NewName is the new name for the resource.
-	NewName *string `url:"name,omitempty"`
+	NewName *string `json:"name,omitempty" url:"name,omitempty"`
 	// OverrideHost is, if set, will replace the client-supplied HTTP Host header on connections to this backend.
-	OverrideHost *string `url:"override_host,omitempty"`
+	OverrideHost *string `json:"override_host,omitempty" url:"override_host,omitempty"`
 	// Port is the port on which the backend server is listening for connections from Fastly.
-	Port *int `url:"port,omitempty"`
+	Port *int `json:"port,omitempty" url:"port,omitempty"`
 	// PreferIPv6 indicates whether IPv6 results should be preferred when DNS is used to obtain addresses for the backend.
-	PreferIPv6 *Compatibool `url:"prefer_ipv6,omitempty"`
+	PreferIPv6 *Compatibool `json:"prefer_ipv6,omitempty" url:"prefer_ipv6,omitempty"`
 	// RequestCondition is the name of a Condition, which if satisfied, will select this backend during a request.
-	RequestCondition *string `url:"request_condition,omitempty"`
+	RequestCondition *string `json:"request_condition,omitempty" url:"request_condition,omitempty"`
 	// ShareKey is a value that when shared across backends will enable those backends to share the same health check.
-	ShareKey *string `url:"share_key,omitempty"`
+	ShareKey *string `json:"share_key,omitempty" url:"share_key,omitempty"`
 	// SSLCACert is a CA certificate attached to origin.
-	SSLCACert *string `url:"ssl_ca_cert,omitempty"`
+	SSLCACert *string `json:"ssl_ca_cert,omitempty" url:"ssl_ca_cert,omitempty"`
 	// SSLCertHostname is an overrides ssl_hostname, but only for cert verification.
-	SSLCertHostname *string `url:"ssl_cert_hostname,omitempty"`
+	SSLCertHostname *string `json:"ssl_cert_hostname,omitempty" url:"ssl_cert_hostname,omitempty"`
 	// SSLCheckCert forces being strict on checking SSL certs.
-	SSLCheckCert *Compatibool `url:"ssl_check_cert,omitempty"`
+	SSLCheckCert *Compatibool `json:"ssl_check_cert,omitempty" url:"ssl_check_cert,omitempty"`
 	// SSLCiphers is a list of OpenSSL ciphers to support for connections to this origin.
-	SSLCiphers *string `url:"ssl_ciphers,omitempty"`
+	SSLCiphers *string `json:"ssl_ciphers,omitempty" url:"ssl_ciphers,omitempty"`
 	// SSLClientCert is a client certificate attached to origin.
-	SSLClientCert *string `url:"ssl_client_cert,omitempty"`
+	SSLClientCert *string `json:"ssl_client_cert,omitempty" url:"ssl_client_cert,omitempty"`
 	// SSLClientKey is a client key attached to origin.
-	SSLClientKey *string `url:"ssl_client_key,omitempty"`
+	SSLClientKey *string `json:"ssl_client_key,omitempty" url:"ssl_client_key,omitempty"`
+	// SSLEnablePQKEX enables post-quantum key exchange for TLS connections to
+	// this backend. Use NullValue[bool]() (or ToNullable with a nil *bool) to
+	// reset it to null.
+	SSLEnablePQKEX *Nullable[bool] `json:"ssl_enable_pq_kex,omitempty" url:"-"`
 	// SSLSNIHostname overrides ssl_hostname, but only for SNI in the handshake. Does not affect cert validation at all.
-	SSLSNIHostname *string `url:"ssl_sni_hostname,omitempty"`
+	SSLSNIHostname *string `json:"ssl_sni_hostname,omitempty" url:"ssl_sni_hostname,omitempty"`
 	// ServiceID is the ID of the service (required).
-	ServiceID string `url:"-"`
+	ServiceID string `json:"-" url:"-"`
 	// ServiceVersion is the specific configuration version (required).
-	ServiceVersion int `url:"-"`
+	ServiceVersion int `json:"-" url:"-"`
 	// Shield is an identifier of the POP to use as a shield.
-	Shield *string `url:"shield,omitempty"`
+	Shield *string `json:"shield,omitempty" url:"shield,omitempty"`
 	// TCPKeepAliveEnable is whether to enable TCP keepalives to this backend.
-	TCPKeepAliveEnable *bool `url:"tcp_keepalive_enable,omitempty"`
+	TCPKeepAliveEnable *bool `json:"tcp_keepalive_enable,omitempty" url:"tcp_keepalive_enable,omitempty"`
 	// TCPKeepAliveIntvl is how long to wait between each TCP keepalive probe sent to this backend.
-	TCPKeepAliveIntvl *int `url:"tcp_keepalive_interval,omitempty"`
+	TCPKeepAliveIntvl *int `json:"tcp_keepalive_interval,omitempty" url:"tcp_keepalive_interval,omitempty"`
 	// TCPKeepAliveProbes is how many unacknowledged TCP keepalive probes to send to this backend before it's considered dead.
-	TCPKeepAliveProbes *int `url:"tcp_keepalive_probes,omitempty"`
+	TCPKeepAliveProbes *int `json:"tcp_keepalive_probes,omitempty" url:"tcp_keepalive_probes,omitempty"`
 	// TCPKeepAliveTime is how long to wait after the last sent data before sending TCP keepalive probes.
-	TCPKeepAliveTime *int `url:"tcp_keepalive_time,omitempty"`
+	TCPKeepAliveTime *int `json:"tcp_keepalive_time,omitempty" url:"tcp_keepalive_time,omitempty"`
 	// UseSSL indicates whether or not to require TLS for connections to this backend.
-	UseSSL *Compatibool `url:"use_ssl,omitempty"`
+	UseSSL *Compatibool `json:"use_ssl,omitempty" url:"use_ssl,omitempty"`
 	// Weight is the weight used to load balance this backend against others.
-	Weight *int `url:"weight,omitempty"`
+	Weight *int `json:"weight,omitempty" url:"weight,omitempty"`
 }
 
 // UpdateBackend updates the specified resource.
@@ -312,7 +344,7 @@ func (c *Client) UpdateBackend(ctx context.Context, i *UpdateBackendInput) (*Bac
 
 	path := ToSafeURL("service", i.ServiceID, "version", strconv.Itoa(i.ServiceVersion), "backend", i.Name)
 
-	resp, err := c.PutForm(ctx, path, i, CreateRequestOptions())
+	resp, err := c.PutJSON(ctx, path, i, CreateRequestOptions())
 	if err != nil {
 		return nil, err
 	}
