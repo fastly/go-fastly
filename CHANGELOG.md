@@ -4,18 +4,24 @@
 
 ### Dependencies
 
-- build(deps): `golang.org/x/crypto` from 0.58.0 to 0.59.0 ([#919](https://github.com/fastly/go-fastly/pull/919))
-
 ## BREAKING:
 
 ### Enhancements:
 
-- feat(backend): add support for the nullable `ssl_enable_pq_kex` attribute; `UpdateBackend` now sends a JSON request body so it can be reset to `null` ([#921](https://github.com/fastly/go-fastly/pull/921))
-- feat(helpers): add `ToNullable` helper to convert a pointer to a `Nullable` ([#921](https://github.com/fastly/go-fastly/pull/921))
-
 ### Bug fixes:
 
 ### Dependencies:
+
+## [v19.4.0](https://github.com/fastly/go-fastly/releases/tag/v19.4.0) (2026-12-03)
+
+### Dependencies
+
+- build(deps): `golang.org/x/crypto` from 0.58.0 to 0.59.0 ([#919](https://github.com/fastly/go-fastly/pull/919))
+
+### Enhancements:
+
+- feat(backend): add support for the nullable `ssl_enable_pq_kex` attribute ([#921](https://github.com/fastly/go-fastly/pull/921))
+- feat(helpers): add `ToNullable` helper to convert a pointer to a `Nullable` ([#921](https://github.com/fastly/go-fastly/pull/921))
 
 ## [v19.3.1](https://github.com/fastly/go-fastly/releases/tag/v19.3.1) (2026-11-17)
 
