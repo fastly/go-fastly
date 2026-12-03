@@ -10,6 +10,8 @@
 
 ### Bug fixes:
 
+- fix(FileLengthReader): report remaining upload bytes after file offsets and partial reads ([#895](https://github.com/fastly/go-fastly/pull/895)).
+
 ### Dependencies:
 
 ## [v19.4.0](https://github.com/fastly/go-fastly/releases/tag/v19.4.0) (2026-12-03)
