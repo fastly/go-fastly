@@ -1,0 +1,55 @@
+---
+version: 1
+interactions:
+- request:
+    body: '{"ssl_enable_pq_kex":null}'
+    form: {}
+    headers:
+      Accept:
+      - application/json
+      Content-Type:
+      - application/json
+      User-Agent:
+      - FastlyGo/19.4.0 (+github.com/fastly/go-fastly; go1.27.1)
+    url: https://api.fastly.com/service/kKJb5bOFI47uHeBVluGfX1/version/237/backend/new-test-backend
+    method: PUT
+  response:
+    body: '{"tcp_keepalive_enable":null,"override_host":null,"hostname":"integ-test.go-fastly.com","ssl_client_key":null,"comment":"","iam_product":null,"keepalive_time":null,"ssl_hostname":null,"first_byte_timeout":15000,"name":"new-test-backend","between_bytes_timeout":10000,"use_ssl":false,"port":0,"request_condition":"","iam_vendor":null,"ssl_cert_hostname":null,"shield":null,"service_id":"kKJb5bOFI47uHeBVluGfX1","version":237,"max_use":200,"tcp_keepalive_interval":null,"error_threshold":0,"auto_loadbalance":false,"ssl_check_cert":false,"ssl_ca_cert":null,"healthcheck":null,"created_at":"2026-12-04T01:12:54Z","max_conn":200,"ssl_sni_hostname":null,"ipv4":null,"prefer_ipv6":true,"weight":50,"max_lifetime":120000,"max_tls_version":null,"address":"integ-test.go-fastly.com","iam_idp":null,"updated_at":"2026-12-04T01:13:01Z","deleted_at":null,"iam_external_id":null,"ssl_client_cert":null,"tcp_keepalive_time":null,"ssl_ciphers":null,"iam_region":null,"share_key":null,"min_tls_version":null,"ipv6":null,"connect_timeout":1500,"client_cert":null,"iam_role":null,"ssl_enable_pq_kex":null,"tcp_keepalive_probes":null}'
+    headers:
+      Accept-Ranges:
+      - bytes
+      Cache-Control:
+      - no-store
+      Content-Type:
+      - application/json
+      Date:
+      - Fri, 04 Dec 2026 01:13:01 GMT
+      Fastly-Ratelimit-Remaining:
+      - "9961"
+      Fastly-Ratelimit-Reset:
+      - "1796349600"
+      Pragma:
+      - no-cache
+      Server:
+      - fastly istio-envoy
+      Status:
+      - 200 OK
+      Strict-Transport-Security:
+      - max-age=31536000
+      Vary:
+      - Accept-Encoding
+      Via:
+      - 1.1 varnish, 1.1 varnish
+      X-Cache:
+      - MISS, MISS
+      X-Cache-Hits:
+      - 0, 0
+      X-Envoy-Upstream-Service-Time:
+      - "486"
+      X-Served-By:
+      - cache-chi-kmdw8640069-CHI, cache-ewr-kewr1740035-EWR
+      X-Timer:
+      - S1796346781.326145,VS0,VE530
+    status: 200 OK
+    code: 200
+    duration: ""

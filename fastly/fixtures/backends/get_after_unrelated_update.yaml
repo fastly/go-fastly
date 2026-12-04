@@ -1,0 +1,47 @@
+---
+version: 1
+interactions:
+- request:
+    body: ""
+    form: {}
+    headers:
+      User-Agent:
+      - FastlyGo/19.4.0 (+github.com/fastly/go-fastly; go1.27.1)
+    url: https://api.fastly.com/service/kKJb5bOFI47uHeBVluGfX1/version/237/backend/new-test-backend
+    method: GET
+  response:
+    body: '{"ssl_ciphers":"HIGH","iam_external_id":"aws-external-id","ssl_client_cert":null,"tcp_keepalive_interval":null,"ssl_client_key":null,"share_key":"sharedkey","min_tls_version":null,"max_conn":200,"max_tls_version":null,"client_cert":null,"port":1234,"created_at":"2026-12-04T01:12:54Z","version":237,"ssl_check_cert":false,"ssl_hostname":null,"name":"new-test-backend","max_use":200,"tcp_keepalive_time":null,"ipv4":null,"override_host":"www.example.com","ipv6":null,"service_id":"kKJb5bOFI47uHeBVluGfX1","request_condition":"","iam_role":"tester","iam_product":"aws-s3","tcp_keepalive_probes":null,"tcp_keepalive_enable":null,"iam_vendor":"aws","use_ssl":false,"deleted_at":null,"ssl_cert_hostname":null,"auto_loadbalance":false,"iam_idp":null,"shield":null,"comment":"","first_byte_timeout":15000,"error_threshold":0,"ssl_sni_hostname":"ssl-hostname-updated.com","healthcheck":null,"iam_region":"us-east-1","hostname":"integ-test.go-fastly.com","connect_timeout":1500,"ssl_ca_cert":null,"between_bytes_timeout":10000,"keepalive_time":null,"ssl_enable_pq_kex":true,"updated_at":"2026-12-04T01:12:56Z","weight":50,"address":"integ-test.go-fastly.com","prefer_ipv6":true,"max_lifetime":120000}'
+    headers:
+      Accept-Ranges:
+      - bytes
+      Cache-Control:
+      - no-store
+      Content-Type:
+      - application/json
+      Date:
+      - Fri, 04 Dec 2026 01:12:56 GMT
+      Pragma:
+      - no-cache
+      Server:
+      - fastly istio-envoy
+      Status:
+      - 200 OK
+      Strict-Transport-Security:
+      - max-age=31536000
+      Vary:
+      - Accept-Encoding
+      Via:
+      - 1.1 varnish, 1.1 varnish
+      X-Cache:
+      - MISS, MISS
+      X-Cache-Hits:
+      - 0, 0
+      X-Envoy-Upstream-Service-Time:
+      - "97"
+      X-Served-By:
+      - cache-chi-kmdw8640069-CHI, cache-ewr-kewr1740035-EWR
+      X-Timer:
+      - S1796346776.355458,VS0,VE128
+    status: 200 OK
+    code: 200
+    duration: ""

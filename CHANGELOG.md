@@ -10,6 +10,8 @@
 
 ### Bug fixes:
 
+- fix(backend): restore clearing backend string fields with `""` on update by sending it as `null` in the JSON body (`comment` and `request_condition` are sent as `""`), omit empty strings on create, and send `CreateBackend` as JSON so `ssl_enable_pq_kex` can be set on create ([#923](https://github.com/fastly/go-fastly/pull/923))
+
 ### Dependencies:
 
 ## [v19.4.0](https://github.com/fastly/go-fastly/releases/tag/v19.4.0) (2026-12-03)

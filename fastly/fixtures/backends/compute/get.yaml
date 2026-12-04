@@ -6,11 +6,11 @@ interactions:
     form: {}
     headers:
       User-Agent:
-      - FastlyGo/19.3.1 (+github.com/fastly/go-fastly; go1.27.1)
-    url: https://api.fastly.com/service/XsjdElScZGjmfCcTwsYRC1/version/128/backend/test-backend-compute
+      - FastlyGo/19.4.0 (+github.com/fastly/go-fastly; go1.27.1)
+    url: https://api.fastly.com/service/XsjdElScZGjmfCcTwsYRC1/version/139/backend/test-backend-compute
     method: GET
   response:
-    body: '{"address":"integ-test.go-fastly.com","ssl_check_cert":false,"weight":100,"ssl_ciphers":"DHE-RSA-AES256-SHA:DHE-RSA-CAMELLIA256-SHA:AES256-GCM-SHA384","between_bytes_timeout":10000,"max_conn":200,"hostname":"integ-test.go-fastly.com","deleted_at":null,"name":"test-backend-compute","iam_vendor":null,"min_tls_version":null,"updated_at":"2026-12-03T15:46:03Z","keepalive_time":null,"ssl_client_cert":null,"ssl_sni_hostname":"ssl-hostname.com","error_threshold":0,"use_ssl":false,"tcp_keepalive_enable":null,"service_id":"XsjdElScZGjmfCcTwsYRC1","iam_region":null,"share_key":null,"port":80,"ssl_ca_cert":null,"override_host":"origin.example.com","auto_loadbalance":false,"first_byte_timeout":15000,"tcp_keepalive_time":null,"client_cert":null,"ssl_cert_hostname":null,"max_tls_version":null,"iam_idp":null,"request_condition":"","ssl_hostname":null,"iam_role":null,"max_lifetime":60000,"ssl_enable_pq_kex":true,"prefer_ipv6":true,"version":128,"max_use":100,"iam_external_id":null,"connect_timeout":1500,"tcp_keepalive_probes":null,"ssl_client_key":null,"healthcheck":null,"ipv4":null,"tcp_keepalive_interval":null,"shield":null,"ipv6":null,"comment":"","iam_product":null,"created_at":"2026-12-03T15:46:03Z"}'
+    body: '{"iam_role":null,"ipv4":null,"service_id":"XsjdElScZGjmfCcTwsYRC1","auto_loadbalance":false,"tcp_keepalive_enable":null,"between_bytes_timeout":10000,"tcp_keepalive_probes":null,"min_tls_version":null,"ssl_client_cert":null,"ssl_ciphers":"DHE-RSA-AES256-SHA:DHE-RSA-CAMELLIA256-SHA:AES256-GCM-SHA384","comment":"","iam_product":null,"max_use":100,"port":80,"share_key":null,"hostname":"integ-test.go-fastly.com","ssl_sni_hostname":"ssl-hostname.com","max_tls_version":null,"ssl_client_key":null,"iam_region":null,"deleted_at":null,"request_condition":"","updated_at":"2026-12-04T01:12:53Z","ssl_enable_pq_kex":true,"first_byte_timeout":15000,"name":"test-backend-compute","keepalive_time":null,"iam_vendor":null,"error_threshold":0,"ipv6":null,"tcp_keepalive_interval":null,"iam_external_id":null,"ssl_ca_cert":null,"prefer_ipv6":true,"healthcheck":null,"use_ssl":false,"address":"integ-test.go-fastly.com","tcp_keepalive_time":null,"override_host":"origin.example.com","version":139,"max_conn":200,"ssl_check_cert":false,"max_lifetime":60000,"created_at":"2026-12-04T01:12:53Z","iam_idp":null,"weight":100,"ssl_cert_hostname":null,"client_cert":null,"connect_timeout":1500,"ssl_hostname":null,"shield":null}'
     headers:
       Accept-Ranges:
       - bytes
@@ -19,7 +19,7 @@ interactions:
       Content-Type:
       - application/json
       Date:
-      - Thu, 03 Dec 2026 15:46:04 GMT
+      - Fri, 04 Dec 2026 01:12:55 GMT
       Pragma:
       - no-cache
       Server:
@@ -37,11 +37,11 @@ interactions:
       X-Cache-Hits:
       - 0, 0
       X-Envoy-Upstream-Service-Time:
-      - "89"
+      - "80"
       X-Served-By:
-      - cache-chi-kmdw8640031-CHI, cache-ewr-kewr1740085-EWR
+      - cache-chi-kmdw8640052-CHI, cache-ewr-kewr1740035-EWR
       X-Timer:
-      - S1796312764.082537,VS0,VE149
+      - S1796346775.253034,VS0,VE118
     status: 200 OK
     code: 200
     duration: ""

@@ -1,0 +1,56 @@
+---
+version: 1
+interactions:
+- request:
+    body: '{"comment":"test comment","max_tls_version":"1.3","min_tls_version":"1.2","override_host":"www.example.com","share_key":"sharedkey","ssl_cert_hostname":"cert-hostname.com","ssl_ciphers":"HIGH","ssl_sni_hostname":"ssl-hostname-updated.com"}'
+    form: {}
+    headers:
+      Accept:
+      - application/json
+      Content-Type:
+      - application/json
+      User-Agent:
+      - FastlyGo/19.4.0 (+github.com/fastly/go-fastly; go1.27.1)
+    url: https://api.fastly.com/service/kKJb5bOFI47uHeBVluGfX1/version/237/backend/new-test-backend
+    method: PUT
+  response:
+    body: '{"hostname":"integ-test.go-fastly.com","iam_region":"us-east-1","healthcheck":null,"connect_timeout":1500,"ssl_ca_cert":null,"ssl_enable_pq_kex":true,"keepalive_time":null,"between_bytes_timeout":10000,"max_lifetime":120000,"updated_at":"2026-12-04T01:12:57Z","address":"integ-test.go-fastly.com","prefer_ipv6":true,"weight":50,"tcp_keepalive_enable":null,"use_ssl":false,"iam_vendor":"aws","deleted_at":null,"ssl_cert_hostname":"cert-hostname.com","auto_loadbalance":false,"iam_idp":null,"comment":"test
+      comment","shield":null,"first_byte_timeout":15000,"error_threshold":0,"ssl_sni_hostname":"ssl-hostname-updated.com","ssl_hostname":null,"name":"new-test-backend","tcp_keepalive_time":null,"max_use":200,"ipv4":null,"override_host":"www.example.com","service_id":"kKJb5bOFI47uHeBVluGfX1","ipv6":null,"iam_product":"aws-s3","iam_role":"tester","request_condition":"","tcp_keepalive_probes":null,"iam_external_id":"aws-external-id","ssl_ciphers":"HIGH","ssl_client_cert":null,"tcp_keepalive_interval":null,"share_key":"sharedkey","ssl_client_key":null,"min_tls_version":"1.2","client_cert":null,"port":0,"max_conn":200,"max_tls_version":"1.3","created_at":"2026-12-04T01:12:54Z","version":237,"ssl_check_cert":false}'
+    headers:
+      Accept-Ranges:
+      - bytes
+      Cache-Control:
+      - no-store
+      Content-Type:
+      - application/json
+      Date:
+      - Fri, 04 Dec 2026 01:13:00 GMT
+      Fastly-Ratelimit-Remaining:
+      - "9966"
+      Fastly-Ratelimit-Reset:
+      - "1796349600"
+      Pragma:
+      - no-cache
+      Server:
+      - fastly istio-envoy
+      Status:
+      - 200 OK
+      Strict-Transport-Security:
+      - max-age=31536000
+      Vary:
+      - Accept-Encoding
+      Via:
+      - 1.1 varnish, 1.1 varnish
+      X-Cache:
+      - MISS, MISS
+      X-Cache-Hits:
+      - 0, 0
+      X-Envoy-Upstream-Service-Time:
+      - "713"
+      X-Served-By:
+      - cache-chi-kmdw8640069-CHI, cache-ewr-kewr1740035-EWR
+      X-Timer:
+      - S1796346779.329909,VS0,VE743
+    status: 200 OK
+    code: 200
+    duration: ""
