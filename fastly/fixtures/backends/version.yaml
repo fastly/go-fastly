@@ -12,7 +12,7 @@ interactions:
     url: https://api.fastly.com/service/kKJb5bOFI47uHeBVluGfX1/version
     method: POST
   response:
-    body: '{"service_id":"kKJb5bOFI47uHeBVluGfX1","number":235}'
+    body: '{"service_id":"kKJb5bOFI47uHeBVluGfX1","number":237}'
     headers:
       Accept-Ranges:
       - bytes
@@ -21,11 +21,11 @@ interactions:
       Content-Type:
       - application/json
       Date:
-      - Thu, 03 Dec 2026 23:15:42 GMT
+      - Fri, 04 Dec 2026 01:12:53 GMT
       Fastly-Ratelimit-Remaining:
-      - "9920"
+      - "9977"
       Fastly-Ratelimit-Reset:
-      - "1796342400"
+      - "1796349600"
       Pragma:
       - no-cache
       Server:
@@ -43,11 +43,11 @@ interactions:
       X-Cache-Hits:
       - 0, 0
       X-Envoy-Upstream-Service-Time:
-      - "299"
+      - "315"
       X-Served-By:
-      - cache-chi-kigq8000112-CHI, cache-ewr-kewr1740030-EWR
+      - cache-chi-kigq8000112-CHI, cache-ewr-kewr1740035-EWR
       X-Timer:
-      - S1796339742.797522,VS0,VE329
+      - S1796346773.230512,VS0,VE347
     status: 200 OK
     code: 200
     duration: ""

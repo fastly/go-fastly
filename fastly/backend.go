@@ -374,56 +374,81 @@ type UpdateBackendInput struct {
 	Weight *int `json:"weight,omitempty"`
 }
 
-// prepareUpdateBackendInput returns the JSON body for i, with empty optional
-// string fields omitted and an empty ShareKey sent as null.
+// prepareUpdateBackendInput returns the JSON body for i.
+//
+// In a JSON body the API rejects an empty string for some fields (e.g.
+// share_key) and only clears a field when it is sent as null, so for the
+// nullable string fields "" is sent as null. That keeps "" meaning "clear",
+// as it did when backends were form-encoded. Comment and RequestCondition are
+// sent as is, because the API stores "" for them rather than null. Address
+// and NewName cannot be cleared, so "" is omitted.
 func prepareUpdateBackendInput(i *UpdateBackendInput) updateBackendBody {
 	in := *i
-	omitEmptyStrings(
-		&in.Address,
-		&in.Comment,
-		&in.HealthCheck,
-		&in.IAMExternalID,
-		&in.IAMProduct,
-		&in.IAMRegion,
-		&in.IAMRole,
-		&in.IAMVendor,
-		&in.MaxTLSVersion,
-		&in.MinTLSVersion,
-		&in.NewName,
-		&in.OverrideHost,
-		&in.RequestCondition,
-		&in.SSLCACert,
-		&in.SSLCertHostname,
-		&in.SSLCiphers,
-		&in.SSLClientCert,
-		&in.SSLClientKey,
-		&in.SSLSNIHostname,
-		&in.Shield,
-	)
+	omitEmptyStrings(&in.Address, &in.NewName)
 
-	return newUpdateBackendBody(&in)
-}
-
-// updateBackendBody is the JSON body sent by UpdateBackend. Its ShareKey
-// takes precedence over the embedded UpdateBackendInput.ShareKey, so that ""
-// can be sent as null (which clears share_key) while an unset ShareKey is
-// still omitted.
-type updateBackendBody struct {
-	*UpdateBackendInput
-	ShareKey *Nullable[string] `json:"share_key,omitempty"`
-}
-
-// newUpdateBackendBody builds the JSON body for UpdateBackend.
-func newUpdateBackendBody(i *UpdateBackendInput) updateBackendBody {
-	body := updateBackendBody{UpdateBackendInput: i}
-	if i.ShareKey != nil {
-		if *i.ShareKey == "" {
-			body.ShareKey = NullValue[string]()
-		} else {
-			body.ShareKey = NewNullable(*i.ShareKey)
-		}
+	body := updateBackendBody{UpdateBackendInput: &in}
+	for _, f := range []struct {
+		dst **Nullable[string]
+		src *string
+	}{
+		{&body.HealthCheck, in.HealthCheck},
+		{&body.IAMExternalID, in.IAMExternalID},
+		{&body.IAMProduct, in.IAMProduct},
+		{&body.IAMRegion, in.IAMRegion},
+		{&body.IAMRole, in.IAMRole},
+		{&body.IAMVendor, in.IAMVendor},
+		{&body.MaxTLSVersion, in.MaxTLSVersion},
+		{&body.MinTLSVersion, in.MinTLSVersion},
+		{&body.OverrideHost, in.OverrideHost},
+		{&body.ShareKey, in.ShareKey},
+		{&body.SSLCACert, in.SSLCACert},
+		{&body.SSLCertHostname, in.SSLCertHostname},
+		{&body.SSLCiphers, in.SSLCiphers},
+		{&body.SSLClientCert, in.SSLClientCert},
+		{&body.SSLClientKey, in.SSLClientKey},
+		{&body.SSLSNIHostname, in.SSLSNIHostname},
+		{&body.Shield, in.Shield},
+	} {
+		*f.dst = nullIfEmpty(f.src)
 	}
 	return body
+}
+
+// nullIfEmpty converts v to a *Nullable[string]: nil stays nil (omitted),
+// "" becomes null, and any other value is kept.
+func nullIfEmpty(v *string) *Nullable[string] {
+	switch {
+	case v == nil:
+		return nil
+	case *v == "":
+		return NullValue[string]()
+	default:
+		return NewNullable(*v)
+	}
+}
+
+// updateBackendBody is the JSON body sent by UpdateBackend. Its fields take
+// precedence over the embedded UpdateBackendInput fields with the same JSON
+// key, so that "" can be sent as null while an unset field is still omitted.
+type updateBackendBody struct {
+	*UpdateBackendInput
+	HealthCheck     *Nullable[string] `json:"healthcheck,omitempty"`
+	IAMExternalID   *Nullable[string] `json:"iam_external_id,omitempty"`
+	IAMProduct      *Nullable[string] `json:"iam_product,omitempty"`
+	IAMRegion       *Nullable[string] `json:"iam_region,omitempty"`
+	IAMRole         *Nullable[string] `json:"iam_role,omitempty"`
+	IAMVendor       *Nullable[string] `json:"iam_vendor,omitempty"`
+	MaxTLSVersion   *Nullable[string] `json:"max_tls_version,omitempty"`
+	MinTLSVersion   *Nullable[string] `json:"min_tls_version,omitempty"`
+	OverrideHost    *Nullable[string] `json:"override_host,omitempty"`
+	ShareKey        *Nullable[string] `json:"share_key,omitempty"`
+	SSLCACert       *Nullable[string] `json:"ssl_ca_cert,omitempty"`
+	SSLCertHostname *Nullable[string] `json:"ssl_cert_hostname,omitempty"`
+	SSLCiphers      *Nullable[string] `json:"ssl_ciphers,omitempty"`
+	SSLClientCert   *Nullable[string] `json:"ssl_client_cert,omitempty"`
+	SSLClientKey    *Nullable[string] `json:"ssl_client_key,omitempty"`
+	SSLSNIHostname  *Nullable[string] `json:"ssl_sni_hostname,omitempty"`
+	Shield          *Nullable[string] `json:"shield,omitempty"`
 }
 
 // UpdateBackend updates the specified resource.

@@ -201,9 +201,8 @@ func TestClient_Backends_Compute(t *testing.T) {
 		t.Errorf("bad share_key: %v", ub.ShareKey) // not set in this update, so this verifies it is unchanged
 	}
 
-	// NOTE: The following test validates empty strings are NOT sent (so the
-	// field is left unchanged), except ShareKey, which is sent as null to clear
-	// it. Other zero values (e.g. Port) ARE sent.
+	// NOTE: The following test validates empty values ARE sent: "" is sent as
+	// null to clear OverrideHost and ShareKey, and Port is sent as 0.
 	Record(t, "backends/compute/update_allow_empty_values", func(c *Client) {
 		ub, err = c.UpdateBackend(context.TODO(), &UpdateBackendInput{
 			ServiceID:      TestComputeServiceID,
@@ -217,8 +216,8 @@ func TestClient_Backends_Compute(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if ub.OverrideHost == nil || *ub.OverrideHost != "www.example.com" {
-		t.Errorf("bad override_host: %v", ub.OverrideHost) // "" is omitted, so this verifies the value is unchanged
+	if ub.OverrideHost != nil {
+		t.Errorf("bad override_host: %q", *ub.OverrideHost) // set to "www.example.com" in update, so this verifies "" clears it
 	}
 	if *ub.Port != 0 {
 		t.Errorf("bad port: %d", *ub.Port)
@@ -519,9 +518,8 @@ func TestClient_Backends_CDN(t *testing.T) {
 		t.Errorf("bad share_key: %v", ub.ShareKey) // not set in this update, so this verifies it is unchanged
 	}
 
-	// NOTE: The following test validates empty strings are NOT sent (so the
-	// field is left unchanged), except ShareKey, which is sent as null to clear
-	// it. Other zero values (e.g. Port) ARE sent.
+	// NOTE: The following test validates empty values ARE sent: "" is sent as
+	// null to clear OverrideHost and ShareKey, and Port is sent as 0.
 	Record(t, "backends/update_allow_empty_values", func(c *Client) {
 		ub, err = c.UpdateBackend(context.TODO(), &UpdateBackendInput{
 			ServiceID:      TestDeliveryServiceID,
@@ -535,14 +533,108 @@ func TestClient_Backends_CDN(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if ub.OverrideHost == nil || *ub.OverrideHost != "www.example.com" {
-		t.Errorf("bad override_host: %v", ub.OverrideHost) // "" is omitted, so this verifies the value is unchanged
+	if ub.OverrideHost != nil {
+		t.Errorf("bad override_host: %q", *ub.OverrideHost) // set to "www.example.com" in update, so this verifies "" clears it
 	}
 	if *ub.Port != 0 {
 		t.Errorf("bad port: %d", *ub.Port)
 	}
 	if ub.ShareKey != nil {
 		t.Errorf("bad share_key: %q", *ub.ShareKey) // set to "sharedkey" in update, so this verifies "" clears it
+	}
+
+	// NOTE: The following steps validate that "" clears every clearable string
+	// field that can be set without creating other resources. Healthcheck,
+	// shield, request_condition and the certificate fields need a
+	// healthcheck, POP, condition or certificate, so they are covered by
+	// TestPrepareBackendInput_stringFields instead.
+	Record(t, "backends/update_set_clearable_fields", func(c *Client) {
+		ub, err = c.UpdateBackend(context.TODO(), &UpdateBackendInput{
+			ServiceID:       TestDeliveryServiceID,
+			ServiceVersion:  *tv.Number,
+			Name:            "new-test-backend",
+			Comment:         new("test comment"),
+			MaxTLSVersion:   new("1.3"),
+			MinTLSVersion:   new("1.2"),
+			OverrideHost:    new("www.example.com"),
+			ShareKey:        new("sharedkey"),
+			SSLCertHostname: new("cert-hostname.com"),
+			SSLCiphers:      new("HIGH"),
+			SSLSNIHostname:  new("ssl-hostname-updated.com"),
+		})
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for name, v := range map[string]*string{
+		"comment":           ub.Comment,
+		"iam_external_id":   ub.IAMExternalID,
+		"iam_product":       ub.IAMProduct,
+		"iam_region":        ub.IAMRegion,
+		"iam_role":          ub.IAMRole,
+		"iam_vendor":        ub.IAMVendor,
+		"max_tls_version":   ub.MaxTLSVersion,
+		"min_tls_version":   ub.MinTLSVersion,
+		"override_host":     ub.OverrideHost,
+		"share_key":         ub.ShareKey,
+		"ssl_cert_hostname": ub.SSLCertHostname,
+		"ssl_ciphers":       ub.SSLCiphers,
+		"ssl_sni_hostname":  ub.SSLSNIHostname,
+	} {
+		if v == nil || *v == "" {
+			t.Errorf("bad %s: expected a value before clearing, got %v", name, v)
+		}
+	}
+
+	Record(t, "backends/update_clear_clearable_fields", func(c *Client) {
+		ub, err = c.UpdateBackend(context.TODO(), &UpdateBackendInput{
+			ServiceID:        TestDeliveryServiceID,
+			ServiceVersion:   *tv.Number,
+			Name:             "new-test-backend",
+			Comment:          new(""),
+			IAMExternalID:    new(""),
+			IAMProduct:       new(""),
+			IAMRegion:        new(""),
+			IAMRole:          new(""),
+			IAMVendor:        new(""),
+			MaxTLSVersion:    new(""),
+			MinTLSVersion:    new(""),
+			OverrideHost:     new(""),
+			RequestCondition: new(""),
+			ShareKey:         new(""),
+			SSLCertHostname:  new(""),
+			SSLCiphers:       new(""),
+			SSLSNIHostname:   new(""),
+		})
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	// Nullable fields are cleared to null.
+	for name, v := range map[string]*string{
+		"iam_external_id":   ub.IAMExternalID,
+		"iam_product":       ub.IAMProduct,
+		"iam_region":        ub.IAMRegion,
+		"iam_role":          ub.IAMRole,
+		"iam_vendor":        ub.IAMVendor,
+		"max_tls_version":   ub.MaxTLSVersion,
+		"min_tls_version":   ub.MinTLSVersion,
+		"override_host":     ub.OverrideHost,
+		"share_key":         ub.ShareKey,
+		"ssl_cert_hostname": ub.SSLCertHostname,
+		"ssl_ciphers":       ub.SSLCiphers,
+		"ssl_sni_hostname":  ub.SSLSNIHostname,
+	} {
+		if v != nil {
+			t.Errorf("bad %s: expected null, got %q", name, *v)
+		}
+	}
+	// Comment and RequestCondition are stored as "".
+	if ub.Comment == nil || *ub.Comment != "" {
+		t.Errorf("bad comment: %v", ub.Comment)
+	}
+	if ub.RequestCondition == nil || *ub.RequestCondition != "" {
+		t.Errorf("bad request_condition: %v", ub.RequestCondition)
 	}
 
 	Record(t, "backends/update_disable_ssl_enable_pq_kex", func(c *Client) {
@@ -753,7 +845,7 @@ func TestUpdateBackendInput_unsetShareKey(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
 
-			b, err := json.Marshal(newUpdateBackendBody(&UpdateBackendInput{
+			b, err := json.Marshal(prepareUpdateBackendInput(&UpdateBackendInput{
 				Name:           "backend",
 				ServiceID:      "service",
 				ServiceVersion: 1,
@@ -783,18 +875,51 @@ func TestUpdateBackendInput_unsetShareKey(t *testing.T) {
 }
 
 // TestPrepareBackendInput_stringFields checks every *string field on the
-// create and update inputs, so a field missing from the omitEmptyStrings
-// lists (or mapped to the wrong JSON key) fails here.
+// create and update inputs for nil, "" and non-empty values. Every update
+// field must have an entry in updateEmpty, so a new field fails here until
+// its "" handling is decided.
 func TestPrepareBackendInput_stringFields(t *testing.T) {
 	t.Parallel()
+
+	const (
+		omit  = "omit"  // "" is left out of the body
+		null  = "null"  // "" is sent as null (clears the field)
+		empty = "empty" // "" is sent as ""
+	)
+
+	// updateEmpty is how "" is sent on update, per JSON key. These follow the
+	// nullable properties in the API spec for backends.
+	updateEmpty := map[string]string{
+		"address":           omit,
+		"comment":           empty,
+		"healthcheck":       null,
+		"iam_external_id":   null,
+		"iam_product":       null,
+		"iam_region":        null,
+		"iam_role":          null,
+		"iam_vendor":        null,
+		"max_tls_version":   null,
+		"min_tls_version":   null,
+		"name":              omit,
+		"override_host":     null,
+		"request_condition": empty,
+		"share_key":         null,
+		"shield":            null,
+		"ssl_ca_cert":       null,
+		"ssl_cert_hostname": null,
+		"ssl_ciphers":       null,
+		"ssl_client_cert":   null,
+		"ssl_client_key":    null,
+		"ssl_sni_hostname":  null,
+	}
 
 	operations := []struct {
 		name string
 		typ  reflect.Type
 		// body returns the JSON body sent for an input with field set to v.
 		body func(field string, v *string) any
-		// nullWhenEmpty lists JSON keys sent as null (not omitted) for "".
-		nullWhenEmpty map[string]bool
+		// emptyAs returns how "" is sent for the given JSON key.
+		emptyAs func(t *testing.T, key string) string
 	}{
 		{
 			name: "create",
@@ -804,6 +929,7 @@ func TestPrepareBackendInput_stringFields(t *testing.T) {
 				reflect.ValueOf(&in).Elem().FieldByName(field).Set(reflect.ValueOf(v))
 				return prepareCreateBackendInput(&in)
 			},
+			emptyAs: func(*testing.T, string) string { return omit },
 		},
 		{
 			name: "update",
@@ -813,7 +939,13 @@ func TestPrepareBackendInput_stringFields(t *testing.T) {
 				reflect.ValueOf(&in).Elem().FieldByName(field).Set(reflect.ValueOf(v))
 				return prepareUpdateBackendInput(&in)
 			},
-			nullWhenEmpty: map[string]bool{"share_key": true},
+			emptyAs: func(t *testing.T, key string) string {
+				v, ok := updateEmpty[key]
+				if !ok {
+					t.Fatalf("no entry in updateEmpty for %q", key)
+				}
+				return v
+			},
 		},
 	}
 
@@ -826,21 +958,32 @@ func TestPrepareBackendInput_stringFields(t *testing.T) {
 			}
 			key, _, _ := strings.Cut(f.Tag.Get("json"), ",")
 
-			tests := []struct {
-				name    string
-				value   *string
-				present bool
-				want    any
-			}{
-				{name: "nil", value: nil, present: false},
-				{name: "empty", value: new(""), present: op.nullWhenEmpty[key], want: nil},
-				{name: "non-empty", value: new("value"), present: true, want: "value"},
-			}
+			t.Run(op.name+"/"+f.Name, func(t *testing.T) {
+				t.Parallel()
 
-			for _, tt := range tests {
-				t.Run(op.name+"/"+f.Name+"/"+tt.name, func(t *testing.T) {
-					t.Parallel()
+				var emptyWant any
+				emptyPresent := true
+				switch op.emptyAs(t, key) {
+				case omit:
+					emptyPresent = false
+				case null:
+					emptyWant = nil
+				case empty:
+					emptyWant = ""
+				}
 
+				tests := []struct {
+					name    string
+					value   *string
+					present bool
+					want    any
+				}{
+					{name: "nil", value: nil, present: false},
+					{name: "empty", value: new(""), present: emptyPresent, want: emptyWant},
+					{name: "non-empty", value: new("value"), present: true, want: "value"},
+				}
+
+				for _, tt := range tests {
 					b, err := json.Marshal(op.body(f.Name, tt.value))
 					if err != nil {
 						t.Fatal(err)
@@ -852,16 +995,17 @@ func TestPrepareBackendInput_stringFields(t *testing.T) {
 
 					v, ok := got[key]
 					if ok != tt.present {
-						t.Fatalf("expected %q present=%t, got %s", key, tt.present, b)
+						t.Errorf("%s: expected %q present=%t, got %s", tt.name, key, tt.present, b)
+						continue
 					}
 					if ok && v != tt.want {
-						t.Errorf("expected %q to be %v, got %v", key, tt.want, v)
+						t.Errorf("%s: expected %q to be %#v, got %#v", tt.name, key, tt.want, v)
 					}
 					if len(got) > 1 || (len(got) == 1 && !ok) {
-						t.Errorf("expected only %q in the body, got %s", key, b)
+						t.Errorf("%s: expected only %q in the body, got %s", tt.name, key, b)
 					}
-				})
-			}
+				}
+			})
 		}
 	}
 }
