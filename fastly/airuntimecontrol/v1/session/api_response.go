@@ -34,7 +34,7 @@ type Session struct {
 	InputTokens int `json:"input_tokens"`
 	// OutputTokens is the total output tokens generated in this session.
 	OutputTokens int `json:"output_tokens"`
-	// Violations is the number of AI firewall violations detected (`0` or `1`).
+	// Violations is the number of AI firewall violations detected.
 	Violations int `json:"violations"`
 	// FirewallEnabled is whether the AI firewall was enabled for the session's
 	// virtual key.
