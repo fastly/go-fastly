@@ -2,7 +2,7 @@
 version: 1
 interactions:
 - request:
-    body: '{"name":"go-fastly-test-key","model":"claude-sonnet-4-20250514","provider":"Anthropic","expires_at":"2026-10-17T14:53:03Z","security_enabled":true,"security_action":"log","rpm_limit":60,"tpm_limit":10000}'
+    body: '{"name":"go-fastly-test-key","model":"claude-sonnet-4-20250514","provider":"Anthropic","expires_at":"2026-12-10T15:33:51Z","security_enabled":true,"security_action":"log","rpm_limit":60,"tpm_limit":10000}'
     form: {}
     headers:
       Accept:
@@ -10,22 +10,22 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - FastlyGo/17.8.0 (+github.com/fastly/go-fastly; go1.27.1)
+      - FastlyGo/19.4.1 (+github.com/fastly/go-fastly; go1.27.1)
     url: https://api.fastly.com/ai-runtime-control/v1/keys
     method: POST
   response:
-    body: '{"id":"4da18c028b82280a9ec4","name":"go-fastly-test-key","user_id":"XXXXXXXXXXXXXXXXXXXXXX","user_name":"XXXXXXXXXXXXXXXXXXXXXX","customer_id":"XXXXXXXXXXXXXXXXXXXXXX","model":"claude-sonnet-4-20250514","provider":"Anthropic","expires_at":"2026-10-17T14:53:03Z","created_at":"2026-10-16T14:53:06.484423604Z","updated_at":"2026-10-16T14:53:06.484423604Z","access_token":"XXXXXXXXXXXXXXXXXXXXXX","rpm_limit":60,"tpm_limit":10000}'
+    body: '{"id":"0f50a8461fbae7824141","name":"go-fastly-test-key","user_id":"XXXXXXXXXXXXXXXXXXXXXX","user_name":"XXXXXXXXXXXXXXXXXXXXXX","customer_id":"XXXXXXXXXXXXXXXXXXXXXX","provider":"Anthropic","expires_at":"2026-12-10T15:33:51Z","created_at":"2026-12-09T15:33:54.083844043Z","updated_at":"2026-12-09T15:33:54.083844043Z","access_token":"XXXXXXXXXXXXXXXXXXXXXX","rpm_limit":60,"tpm_limit":10000}'
     headers:
       Accept-Ranges:
       - bytes
       Cache-Control:
       - no-store
       Content-Length:
-      - "444"
+      - "409"
       Content-Type:
       - application/json
       Date:
-      - Fri, 16 Oct 2026 14:53:06 GMT
+      - Wed, 09 Dec 2026 15:33:54 GMT
       Pragma:
       - no-cache
       Server:
@@ -39,11 +39,11 @@ interactions:
       X-Cache-Hits:
       - 0, 0
       X-Envoy-Upstream-Service-Time:
-      - "2593"
+      - "2082"
       X-Served-By:
-      - cache-chi-kigq8000163-CHI, cache-ewr-kewr1740085-EWR
+      - cache-chi-kigq8000163-CHI, cache-ewr-kewr1740053-EWR
       X-Timer:
-      - S1792162384.894763,VS0,VE2625
+      - S1796830432.017530,VS0,VE2111
     status: 201 Created
     code: 201
     duration: ""

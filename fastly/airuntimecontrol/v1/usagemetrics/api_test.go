@@ -22,6 +22,9 @@ func TestClient_UsageMetrics(t *testing.T) {
 	})
 	require.NoError(t, err)
 	require.GreaterOrEqual(t, len(metrics), 2, "expected at least two pages worth of usage metrics")
+	for _, m := range metrics {
+		require.NotEmpty(t, m.ProviderConnectionID)
+	}
 
 	var csv []byte
 	fastly.Record(t, "export", func(c *fastly.Client) {

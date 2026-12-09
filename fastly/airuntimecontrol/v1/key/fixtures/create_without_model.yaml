@@ -10,11 +10,11 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - FastlyGo/19.3.0 (+github.com/fastly/go-fastly; go1.27.1)
+      - FastlyGo/19.4.1 (+github.com/fastly/go-fastly; go1.27.1)
     url: https://api.fastly.com/ai-runtime-control/v1/keys
     method: POST
   response:
-    body: '{"id":"115650bfb9d1c59d4cb9","name":"go-fastly-test-key-without-model","user_id":"XXXXXXXXXXXXXXXXXXXXXX","user_name":"XXXXXXXXXXXXXXXXXXXXXX","customer_id":"XXXXXXXXXXXXXXXXXXXXXX","provider":"Anthropic","expires_at":null,"created_at":"2026-11-17T14:35:14.511754009Z","updated_at":"2026-11-17T14:35:14.511754009Z","access_token":"XXXXXXXXXXXXXXXXXXXXXX","rpm_limit":null,"tpm_limit":null}'
+    body: '{"id":"28522d400b33e9785fd0","name":"go-fastly-test-key-without-model","user_id":"XXXXXXXXXXXXXXXXXXXXXX","user_name":"XXXXXXXXXXXXXXXXXXXXXX","customer_id":"XXXXXXXXXXXXXXXXXXXXXX","provider":"Anthropic","expires_at":null,"created_at":"2026-12-09T15:33:54.518627056Z","updated_at":"2026-12-09T15:33:54.518627056Z","access_token":"XXXXXXXXXXXXXXXXXXXXXX","rpm_limit":null,"tpm_limit":null}'
     headers:
       Accept-Ranges:
       - bytes
@@ -25,7 +25,7 @@ interactions:
       Content-Type:
       - application/json
       Date:
-      - Tue, 17 Nov 2026 14:35:14 GMT
+      - Wed, 09 Dec 2026 15:33:54 GMT
       Pragma:
       - no-cache
       Server:
@@ -39,11 +39,11 @@ interactions:
       X-Cache-Hits:
       - 0, 0
       X-Envoy-Upstream-Service-Time:
-      - "1989"
+      - "385"
       X-Served-By:
-      - cache-chi-kigq8000163-CHI, cache-ewr-kewr1740092-EWR
+      - cache-chi-kigq8000163-CHI, cache-ewr-kewr1740053-EWR
       X-Timer:
-      - S1794926113.533193,VS0,VE2019
+      - S1796830434.151531,VS0,VE414
     status: 201 Created
     code: 201
     duration: ""

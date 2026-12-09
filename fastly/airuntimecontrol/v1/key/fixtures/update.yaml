@@ -10,22 +10,22 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - FastlyGo/17.8.0 (+github.com/fastly/go-fastly; go1.27.1)
-    url: https://api.fastly.com/ai-runtime-control/v1/keys/4da18c028b82280a9ec4
+      - FastlyGo/19.4.1 (+github.com/fastly/go-fastly; go1.27.1)
+    url: https://api.fastly.com/ai-runtime-control/v1/keys/0f50a8461fbae7824141
     method: PATCH
   response:
-    body: '{"id":"4da18c028b82280a9ec4","name":"go-fastly-test-key-updated","user_id":"XXXXXXXXXXXXXXXXXXXXXX","customer_id":"XXXXXXXXXXXXXXXXXXXXXX","model":"claude-sonnet-4-20250514","provider":"Anthropic","expires_at":"2026-10-17T14:53:03Z","created_at":"2026-10-16T14:53:06Z","updated_at":"2026-10-16T14:53:07Z","rpm_limit":120,"tpm_limit":null,"spend_limit_enabled":true,"spend_limit_enabled_on":"2026-10-16T14:53:07Z"}'
+    body: '{"id":"0f50a8461fbae7824141","name":"go-fastly-test-key-updated","user_id":"XXXXXXXXXXXXXXXXXXXXXX","customer_id":"XXXXXXXXXXXXXXXXXXXXXX","provider":"Anthropic","expires_at":"2026-12-10T15:33:51Z","created_at":"2026-12-09T15:33:54Z","updated_at":"2026-12-09T15:33:55Z","rpm_limit":120,"tpm_limit":null,"spend_limit_enabled":true,"spend_limit_enabled_on":"2026-12-09T15:33:55Z"}'
     headers:
       Accept-Ranges:
       - bytes
       Cache-Control:
       - no-store
       Content-Length:
-      - "413"
+      - "378"
       Content-Type:
       - application/json
       Date:
-      - Fri, 16 Oct 2026 14:53:07 GMT
+      - Wed, 09 Dec 2026 15:33:55 GMT
       Pragma:
       - no-cache
       Server:
@@ -39,11 +39,11 @@ interactions:
       X-Cache-Hits:
       - 0, 0
       X-Envoy-Upstream-Service-Time:
-      - "346"
+      - "300"
       X-Served-By:
-      - cache-chi-kigq8000115-CHI, cache-ewr-kewr1740085-EWR
+      - cache-chi-klot8100177-CHI, cache-ewr-kewr1740053-EWR
       X-Timer:
-      - S1792162387.862683,VS0,VE379
+      - S1796830435.885398,VS0,VE330
     status: 200 OK
     code: 200
     duration: ""

@@ -24,8 +24,8 @@ type ListInput struct {
 	Limit *int
 	// Sort is the sort field. Prefix with `-` for descending order (e.g.,
 	// `sort=-created_at`). One of `created_at`, `updated_at`, `name`,
-	// `expires_at`, `user_name`, `last_used_at` (each optionally prefixed
-	// with `-`).
+	// `expires_at`, `user_name`, `last_used_at`, `provider` (each optionally
+	// prefixed with `-`).
 	Sort *string
 }
 

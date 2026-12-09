@@ -6,22 +6,22 @@ interactions:
     form: {}
     headers:
       User-Agent:
-      - FastlyGo/17.8.0 (+github.com/fastly/go-fastly; go1.27.1)
-    url: https://api.fastly.com/ai-runtime-control/v1/keys/4da18c028b82280a9ec4
+      - FastlyGo/19.4.1 (+github.com/fastly/go-fastly; go1.27.1)
+    url: https://api.fastly.com/ai-runtime-control/v1/keys/0f50a8461fbae7824141
     method: GET
   response:
-    body: '{"id":"4da18c028b82280a9ec4","type":"token","created_at":"2026-10-16T14:53:06Z","deleted_at":null,"expires_at":"2026-10-17T14:53:03Z","name":"go-fastly-test-key","model":"claude-sonnet-4-20250514","provider":"Anthropic","last_used_at":null,"updated_at":"2026-10-16T14:53:06Z","user_id":"XXXXXXXXXXXXXXXXXXXXXX","created_by":"XXXXXXXXXXXXXXXXXXXXXX","security_enabled":true,"security_action":"log","rpm_limit":60,"tpm_limit":10000,"spend_limit_enabled":false,"spend_limit_enabled_on":null}'
+    body: '{"id":"0f50a8461fbae7824141","type":"token","created_at":"2026-12-09T15:33:54Z","deleted_at":null,"expires_at":"2026-12-10T15:33:51Z","name":"go-fastly-test-key","provider":"Anthropic","last_used_at":null,"updated_at":"2026-12-09T15:33:54Z","user_id":"XXXXXXXXXXXXXXXXXXXXXX","created_by":"XXXXXXXXXXXXXXXXXXXXXX","security_enabled":true,"security_action":"log","rpm_limit":60,"tpm_limit":10000,"spend_limit_enabled":false,"spend_limit_enabled_on":null}'
     headers:
       Accept-Ranges:
       - bytes
       Cache-Control:
       - no-store
       Content-Length:
-      - "481"
+      - "446"
       Content-Type:
       - application/json
       Date:
-      - Fri, 16 Oct 2026 14:53:06 GMT
+      - Wed, 09 Dec 2026 15:33:54 GMT
       Pragma:
       - no-cache
       Server:
@@ -35,11 +35,11 @@ interactions:
       X-Cache-Hits:
       - 0, 0
       X-Envoy-Upstream-Service-Time:
-      - "17"
+      - "27"
       X-Served-By:
-      - cache-chi-kigq8000091-CHI, cache-ewr-kewr1740085-EWR
+      - cache-chi-klot8100177-CHI, cache-ewr-kewr1740053-EWR
       X-Timer:
-      - S1792162387.574293,VS0,VE48
+      - S1796830435.582989,VS0,VE59
     status: 200 OK
     code: 200
     duration: ""

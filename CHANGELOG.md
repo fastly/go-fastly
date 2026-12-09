@@ -8,6 +8,8 @@
 
 ### Enhancements:
 
+- feat(airuntimecontrol): add support for the provider connection ID and AI firewall attributes on sessions and usage metrics ([#XXX](https://github.com/fastly/go-fastly/pull/XXX))
+
 ### Bug fixes:
 
 ## [v19.4.1](https://github.com/fastly/go-fastly/releases/tag/v19.4.1) (2026-12-03)
