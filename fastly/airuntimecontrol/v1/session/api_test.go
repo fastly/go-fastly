@@ -2,6 +2,7 @@ package session
 
 import (
 	"context"
+	"encoding/json"
 	"testing"
 
 	"github.com/stretchr/testify/require"
@@ -44,4 +45,28 @@ func TestClient_Sessions(t *testing.T) {
 	require.NotEmpty(t, flagged.FirewallOutcome)
 	require.NotEmpty(t, flagged.FirewallStage)
 	require.NotEmpty(t, flagged.FirewallPolicy)
+}
+
+// TestSession_FirewallAttributes uses a synthetic response because an
+// incomplete AI firewall scan is impractical to reproduce in a recording.
+func TestSession_FirewallAttributes(t *testing.T) {
+	body := `{
+		"id": "sess_1",
+		"violations": 1,
+		"firewall_enabled": true,
+		"firewall_outcome": "logged",
+		"firewall_stage": "input",
+		"firewall_policy": "log",
+		"firewall_incomplete_reason": "timeout"
+	}`
+
+	var s Session
+	require.NoError(t, json.Unmarshal([]byte(body), &s))
+
+	require.Equal(t, 1, s.Violations)
+	require.True(t, s.FirewallEnabled)
+	require.Equal(t, "logged", s.FirewallOutcome)
+	require.Equal(t, "input", s.FirewallStage)
+	require.Equal(t, "log", s.FirewallPolicy)
+	require.Equal(t, "timeout", s.FirewallIncompleteReason)
 }
