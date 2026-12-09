@@ -114,6 +114,16 @@ func TestClient_Keys(t *testing.T) {
 	}
 	require.True(t, foundCreated, "expected the created key in the paginated results")
 
+	// List virtual keys sorted by provider.
+	var sortedByProvider []VirtualKeyListItem
+	fastly.RecordRedacted(t, "list_sort_provider", arcSecretFields, func(c *fastly.Client) {
+		sortedByProvider, err = List(ctx, c, &ListInput{
+			Sort: new("provider"),
+		})
+	})
+	require.NoError(t, err)
+	require.NotEmpty(t, sortedByProvider)
+
 	// Update the virtual key.
 	var updated *VirtualKey
 	fastly.RecordRedacted(t, "update", arcSecretFields, func(c *fastly.Client) {

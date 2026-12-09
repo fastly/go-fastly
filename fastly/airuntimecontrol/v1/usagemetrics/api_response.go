@@ -14,10 +14,13 @@ type UsageMetric struct {
 	// VirtualKeyName is the display name of the virtual key this usage is
 	// attributed to.
 	VirtualKeyName string `json:"virtual_key_name"`
-	// Provider is the ID of the provider connection that served the request.
+	// Provider is the name of the provider connection that served the request.
 	Provider string `json:"provider"`
+	// ProviderConnectionID is the ID of the provider connection that served the
+	// request.
+	ProviderConnectionID string `json:"provider_connection_id"`
 	// PrimaryProvider is the ID of the provider connection that was originally
-	// requested. Differs from Provider when the request failed over.
+	// requested. Differs from ProviderConnectionID when the request failed over.
 	PrimaryProvider string `json:"primary_provider"`
 	// Model is the AI model identifier used.
 	Model string `json:"model"`

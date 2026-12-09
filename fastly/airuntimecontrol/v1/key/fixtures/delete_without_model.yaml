@@ -6,8 +6,8 @@ interactions:
     form: {}
     headers:
       User-Agent:
-      - FastlyGo/19.3.0 (+github.com/fastly/go-fastly; go1.27.1)
-    url: https://api.fastly.com/ai-runtime-control/v1/keys/115650bfb9d1c59d4cb9
+      - FastlyGo/19.4.1 (+github.com/fastly/go-fastly; go1.27.1)
+    url: https://api.fastly.com/ai-runtime-control/v1/keys/28522d400b33e9785fd0
     method: DELETE
   response:
     body: ""
@@ -19,7 +19,7 @@ interactions:
       Content-Type:
       - application/json
       Date:
-      - Tue, 17 Nov 2026 14:35:14 GMT
+      - Wed, 09 Dec 2026 15:33:57 GMT
       Pragma:
       - no-cache
       Server:
@@ -33,11 +33,11 @@ interactions:
       X-Cache-Hits:
       - 0, 0
       X-Envoy-Upstream-Service-Time:
-      - "294"
+      - "291"
       X-Served-By:
-      - cache-chi-kigq8000137-CHI, cache-ewr-kewr1740092-EWR
+      - cache-chi-kigq8000126-CHI, cache-ewr-kewr1740053-EWR
       X-Timer:
-      - S1794926115.575302,VS0,VE323
+      - S1796830437.417184,VS0,VE320
     status: 204 No Content
     code: 204
     duration: ""

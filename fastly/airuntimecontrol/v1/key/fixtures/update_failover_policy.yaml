@@ -10,8 +10,8 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - FastlyGo/17.8.0 (+github.com/fastly/go-fastly; go1.27.1)
-    url: https://api.fastly.com/ai-runtime-control/v1/keys/4da18c028b82280a9ec4/failover
+      - FastlyGo/19.4.1 (+github.com/fastly/go-fastly; go1.27.1)
+    url: https://api.fastly.com/ai-runtime-control/v1/keys/0f50a8461fbae7824141/failover
     method: PUT
   response:
     body: '{"targets":null,"timeout_enabled":true,"rate_limit_429_enabled":true,"server_error_5xx_enabled":false}'
@@ -25,7 +25,7 @@ interactions:
       Content-Type:
       - application/json
       Date:
-      - Fri, 16 Oct 2026 14:53:07 GMT
+      - Wed, 09 Dec 2026 15:33:56 GMT
       Pragma:
       - no-cache
       Server:
@@ -39,11 +39,11 @@ interactions:
       X-Cache-Hits:
       - 0, 0
       X-Envoy-Upstream-Service-Time:
-      - "272"
+      - "312"
       X-Served-By:
-      - cache-chi-kmdw8640070-CHI, cache-ewr-kewr1740085-EWR
+      - cache-chi-klot8100105-CHI, cache-ewr-kewr1740053-EWR
       X-Timer:
-      - S1792162387.409824,VS0,VE302
+      - S1796830436.372773,VS0,VE342
     status: 200 OK
     code: 200
     duration: ""
