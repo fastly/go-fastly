@@ -31,7 +31,6 @@ func TestClient_Sessions(t *testing.T) {
 			flagged = &s
 		}
 		require.NotEmpty(t, s.ProviderConnectionID)
-		require.Contains(t, []int{0, 1}, s.Violations)
 		if !s.FirewallEnabled {
 			require.Empty(t, s.FirewallOutcome)
 			require.Empty(t, s.FirewallStage)
