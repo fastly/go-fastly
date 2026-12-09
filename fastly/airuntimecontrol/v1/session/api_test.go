@@ -70,3 +70,21 @@ func TestSession_FirewallAttributes(t *testing.T) {
 	require.Equal(t, "log", s.FirewallPolicy)
 	require.Equal(t, "timeout", s.FirewallIncompleteReason)
 }
+
+// TestSession_Failover uses a synthetic response because a real failover is
+// impractical to reproduce in a recording.
+func TestSession_Failover(t *testing.T) {
+	body := `{
+		"id": "sess_1",
+		"provider": "fallback-connection",
+		"provider_connection_id": "fallback_id",
+		"primary_provider": "primary_id"
+	}`
+
+	var s Session
+	require.NoError(t, json.Unmarshal([]byte(body), &s))
+
+	require.Equal(t, "fallback-connection", s.Provider)
+	require.Equal(t, "fallback_id", s.ProviderConnectionID)
+	require.Equal(t, "primary_id", s.PrimaryProvider)
+}

@@ -2,6 +2,7 @@ package usagemetrics
 
 import (
 	"context"
+	"encoding/json"
 	"testing"
 
 	"github.com/stretchr/testify/require"
@@ -34,4 +35,21 @@ func TestClient_UsageMetrics(t *testing.T) {
 	})
 	require.NoError(t, err)
 	require.NotNil(t, csv)
+}
+
+// TestUsageMetric_Failover uses a synthetic response because a real failover is
+// impractical to reproduce in a recording.
+func TestUsageMetric_Failover(t *testing.T) {
+	body := `{
+		"provider": "fallback-connection",
+		"provider_connection_id": "fallback_id",
+		"primary_provider": "primary_id"
+	}`
+
+	var m UsageMetric
+	require.NoError(t, json.Unmarshal([]byte(body), &m))
+
+	require.Equal(t, "fallback-connection", m.Provider)
+	require.Equal(t, "fallback_id", m.ProviderConnectionID)
+	require.Equal(t, "primary_id", m.PrimaryProvider)
 }
