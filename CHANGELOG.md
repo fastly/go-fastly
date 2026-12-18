@@ -5,6 +5,7 @@
 ### Dependencies
 - build(deps): `golang.org/x/crypto` from 0.59.0 to 0.60.0 ([#929](https://github.com/fastly/go-fastly/pull/929))
 - build(deps): `golang.org/x/sys` from 0.50.0 to 0.51.0 ([#929](https://github.com/fastly/go-fastly/pull/929))
+- build(deps): `golang.org/x/crypto` from 0.60.0 to 0.61.0 ([#933](https://github.com/fastly/go-fastly/pull/933))
 
 ## BREAKING:
 
