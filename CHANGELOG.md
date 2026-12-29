@@ -13,6 +13,8 @@
 
 ### Bug fixes:
 
+- fix(client): `ResourceLockManager.Get` no longer returns a nil mutex when the garbage collector frees it during the lookup ([#XXX](https://github.com/fastly/go-fastly/pull/XXX))
+
 ## [v19.5.0](https://github.com/fastly/go-fastly/releases/tag/v19.5.0) (2026-12-09)
 
 ### Enhancements:
