@@ -43,14 +43,17 @@ func (rlm *ResourceLockManager) Get(key string) *sync.Mutex {
 	rlm.m.Lock()
 	defer rlm.m.Unlock()
 
-	ptr, exists := rlm.locks[key]
-	if !exists || ptr.Value() == nil {
-		l := sync.Mutex{}
-		rlm.locks[key] = weak.Make(&l)
-		return &l
+	// Read the weak pointer once. The garbage collector can free the mutex
+	// between two calls to Value, and the second call would return nil.
+	if ptr, exists := rlm.locks[key]; exists {
+		if l := ptr.Value(); l != nil {
+			return l
+		}
 	}
 
-	return ptr.Value()
+	l := &sync.Mutex{}
+	rlm.locks[key] = weak.Make(l)
+	return l
 }
 
 type key struct{}
